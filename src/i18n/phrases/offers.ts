@@ -76,7 +76,6 @@ const phrases: Record<string, readonly [string, string, string, string]> = {
   "Map, matching with reasons, total before you request": ["지도, 이유를 알려 주는 추천, 요청 전 총액 확인", "地图、附理由的推荐、请求前查看总价", "地図、理由付きのおすすめ、リクエスト前の合計金額", "Mapa, recomendaciones con motivos y total antes de solicitar"],
   "Browsing stays free": ["탐색은 계속 무료", "浏览始终免费", "探すのはずっと無料", "Explorar sigue siendo gratis"],
   "Send a request; cancel free while it is under review": ["요청 보내기, 검토 중에는 무료 취소", "发送请求；审核期间可免费取消", "リクエストを送信。確認中は無料でキャンセル可", "Envía una solicitud y cancela gratis mientras se revisa"],
-  "In-person session": ["대면 세션", "面对面体验", "対面セッション", "Sesión en persona"],
   "First-timer session": ["입문 세션", "入门体验", "入門セッション", "Sesión de iniciación"],
   "First-timer": ["입문", "入门", "入門", "Iniciación"],
   "A first-timer session (30 min or less, ₩30,000 or less) or a longer session, with live interpretation": ["입문 세션(30분 이하, ₩30,000 이하) 또는 더 긴 세션, 실시간 통역 포함", "入门体验（30分钟以内，₩30,000以下）或更长的体验，含实时口译", "入門セッション（30分以内・₩30,000以下）またはより長いセッション、リアルタイム通訳付き", "Una sesión de iniciación (30 min o menos, ₩30.000 o menos) o una más larga, con interpretación en directo"],

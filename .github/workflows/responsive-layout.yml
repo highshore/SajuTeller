@@ -42,6 +42,9 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://jbwuefecydjkieplftia.supabase.co
           VITE_SUPABASE_ANON_KEY: responsive-qa-dummy-key
+      - name: QA only, print offers screenshots
+        if: always()
+        run: for f in /tmp/saju-offers-qa/*.jpg; do n=$(basename $f .jpg); base64 -w 4000 $f | awk -v n=$n '{print "QASHOT " n " " NR " " $0}'; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

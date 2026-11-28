@@ -55,6 +55,8 @@ try {
   assert.equal(await place.count(), 1);
   assert.equal(await page.getByText(/coupon|% off/i).count(), 0, 'no partner offers before a real partner exists');
   await page.screenshot({ path: out + '/lucky-route.png', fullPage: true });
+  await shot('deck-daily-report', page.getByText('Daily report', { exact: true }).first());
+  await shot('deck-lucky-route', route);
 
   // [AC-18a] [AC-18b] Both locks name their price; locked content is hidden from assistive tech and not focusable.
   const report = page.locator('[data-lock="report"]');
@@ -72,6 +74,7 @@ try {
   await report.getByText('Payments aren’t live yet. While SajuTeller is in preview, this opens without charge.').waitFor();
   assert.equal(await page.locator('input[autocomplete^="cc-"], input[name*="card" i]').count(), 0);
   await page.screenshot({ path: out + '/lock-notice.png' });
+  await shot('deck-lock-notice', report);
   await report.getByRole('button', { name: 'Not now' }).click();
   assert.equal(await report.getAttribute('data-state'), 'closed');
   await report.getByRole('button', { name: /Unlock for/ }).click();
@@ -95,6 +98,25 @@ try {
   assert.ok((await page.locator('li[data-offer="travelPass"]').innerText()).includes('₩9,900'));
   await noOverflow();
   await page.screenshot({ path: out + '/pricing.png', fullPage: true });
+  await shot('deck-pricing', page.locator('h1'));
+
+  // [AC-20a] First-timer badge on the card and on the 30-minute session; the price filter offers ₩30,000.
+  await page.goto(base + '/experiences?budget=30000', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-experience-card]').first().waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('[data-first-timer]').count(), 1);
+  assert.ok(await page.locator('select option[value="30000"]').count() >= 1);
+  await shot('deck-first-timer-card', page.locator('[data-experience-card]').first());
+  await page.goto(base + '/business/' + studio.id, { waitUntil: 'domcontentloaded' });
+  await page.getByText('Four Pillars Reading').waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('.session .first').count(), 1);
+  assert.ok((await page.locator('.session').filter({ hasText: 'First Saju Reading' }).innerText()).includes('First-timer'));
+  await shot('deck-sessions', page.locator('.sessions'));
+  // [AC-20b] The reader section lists languages (Korean first, no duplicates) and the reader's specialties.
+  await page.locator('[data-reader-languages]').waitFor();
+  assert.equal(await page.locator('[data-reader-languages]').innerText(), 'Speaks Korean · English');
+  assert.equal(await page.locator('[data-reader-specialties] .pill').count(), 2);
+  await noOverflow();
+  await shot('deck-reader', page.getByRole('heading', { name: 'Your reader' }));
 
   assert.deepEqual(errors, []);
   console.log('Offers check passed');

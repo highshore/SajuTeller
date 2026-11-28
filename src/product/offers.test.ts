@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { productTranslations } from '../i18n/product-translations';
 import {
-  BEARING, DIRECTIONS, OFFERS, lockStep, PLACES, PLAN_ROWS, READING_SPLIT, bearingTo, directionFrom, luckyRoute, mapsLink, priceLabel,
+  BEARING, DIRECTIONS, OFFERS, isFirstTimerSession, lockStep, offersFirstTimer, readerLanguages, PLACES, PLAN_ROWS, READING_SPLIT, bearingTo, directionFrom, luckyRoute, mapsLink, priceLabel,
 } from './offers';
 
 const won = (n: number) => `₩${n.toLocaleString('en-US')}`;
@@ -17,7 +17,7 @@ describe('Free vs paid', () => {
   it('[AC-18a] the Full reading lock is priced at ₩4,900 and the Travel pass at ₩9,900', () => {
     expect(priceLabel('report', won)).toBe('₩4,900');
     expect(priceLabel('travelPass', won)).toBe('₩9,900');
-    expect(priceLabel('session', won)).toBe('₩50,000 ~ ₩120,000');
+    expect(priceLabel('session', won)).toBe('₩25,000 ~ ₩190,000');
     expect(priceLabel(null, won)).toBeNull();
   });
   it('[AC-18c] every pricing row says what is free and what is paid, and every price comes from OFFERS', () => {
@@ -31,9 +31,31 @@ describe('Free vs paid', () => {
     expect(PLAN_ROWS.find(r => r.feature === 'Today’s fortune')?.offer).toBe('report');
     expect(PLAN_ROWS.find(r => r.feature === 'Lucky route')).toMatchObject({ offer: 'travelPass', isNew: true });
   });
-  it('[AC-18c] the first-timer session costs less than the cheapest full session', () => {
-    expect(OFFERS.introSession.to).toBeLessThan(OFFERS.session.from);
+  it('[AC-18c] the Full reading costs less than any in-person session', () => {
     expect(OFFERS.report.price).toBeLessThan(OFFERS.introSession.from);
+    expect(OFFERS.introSession.to).toBeLessThan(OFFERS.session.to);
+  });
+});
+
+describe('First-timer sessions and reader profiles', () => {
+  it('[AC-20a] a session is first-timer when it is 30 minutes or less and ₩30,000 or less', () => {
+    expect(isFirstTimerSession({ duration_minutes: 30, price: 25000 })).toBe(true);
+    expect(isFirstTimerSession({ duration_minutes: 30, price: 30000 })).toBe(true);
+    expect(isFirstTimerSession({ duration_minutes: 30, price: 35000 })).toBe(false);
+    expect(isFirstTimerSession({ duration_minutes: 45, price: 25000 })).toBe(false);
+  });
+  it('[AC-20a] a studio card gets the badge only when its shortest session and starting price both qualify', () => {
+    expect(offersFirstTimer({ base_price: 25000, min_duration_minutes: 30 })).toBe(true);
+    expect(offersFirstTimer({ base_price: 35000, min_duration_minutes: 30 })).toBe(false);
+    expect(offersFirstTimer({ base_price: 25000, min_duration_minutes: 50 })).toBe(false);
+  });
+  it('[AC-20b] reader languages are listed Korean first, without duplicates or unknown codes', () => {
+    const names = { en: 'English', ko: 'Korean', zh: 'Chinese', ja: 'Japanese', es: 'Spanish' };
+    expect(readerLanguages(['en', 'ko', 'ja', 'en', 'xx'], names)).toEqual(['Korean', 'English', 'Japanese']);
+    expect(readerLanguages(null, names)).toEqual([]);
+  });
+  it('[AC-20b] the pricing page says the reader profile is free to read', () => {
+    expect(PLAN_ROWS.find(r => r.feature === 'Your reader')).toMatchObject({ offer: null });
   });
 });
 

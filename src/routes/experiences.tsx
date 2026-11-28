@@ -77,7 +77,7 @@ export default function Experiences() {
     {filtersOpen && <div className="filters" id="experience-filters">
       <Field>{t('Neighborhood')}<select value={params.get('area') || ''} onChange={e => set('area', e.target.value)}><option value="">{t('Anywhere in Seoul')}</option>{areas.map(a => <option key={a}>{a}</option>)}</select></Field>
       <Field>{t('Reading language')}<select value={params.get('language') || ''} onChange={e => set('language', e.target.value)}><option value="">{t('Any language')}</option>{Object.keys(languageNames).map(k => <option value={k} key={k}>{new Intl.DisplayNames([language], { type: 'language' }).of(k)}</option>)}</select></Field>
-      <Field>{t('Price per person')}<select value={params.get('budget') || ''} onChange={e => set('budget', e.target.value)}><option value="">{t('Any budget')}</option>{[50000, 80000, 120000].map(n => <option value={n} key={n}>{t('Up to')} ₩{n.toLocaleString(language)}</option>)}</select></Field>
+      <Field>{t('Price per person')}<select value={params.get('budget') || ''} onChange={e => set('budget', e.target.value)}><option value="">{t('Any budget')}</option>{[30000, 50000, 80000, 120000].map(n => <option value={n} key={n}>{t('Up to')} ₩{n.toLocaleString(language)}</option>)}</select></Field>
       <Field>{t('Sort by')}<select value={params.get('sort') || ''} onChange={e => set('sort', e.target.value)}><option value="">{t('Featured first')}</option><option value="price">{t('Lowest price')}</option><option value="duration">{t('Shortest session')}</option></select></Field>
     </div>}
 

@@ -496,6 +496,24 @@
           "text": "The free card shows the direction and one place with a maps link; the full-day route sits behind the Travel pass lock. No shop or offer is shown until a real partner exists."
         }
       ]
+    },
+    {
+      "id": "REQ-20",
+      "behavior": "BH-20",
+      "design": [
+        "COM-1"
+      ],
+      "title": "First-timer sessions and reader profiles (Cycle 3, 2nd interview)",
+      "criteria": [
+        {
+          "id": "AC-20a",
+          "text": "A session of 30 minutes or less at ₩30,000 or less is marked First-timer on the studio page; a studio card shows the First-timer badge when its shortest session and starting price both qualify; the price filter offers 'Up to ₩30,000'."
+        },
+        {
+          "id": "AC-20b",
+          "text": "The reader section shows the reader's background, years of practice, the languages they speak (Korean first, no duplicates) and their specialties, free to read before booking."
+        }
+      ]
     }
   ],
   "quality": [

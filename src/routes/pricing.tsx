@@ -64,13 +64,13 @@ export default function Pricing() {
           </ul>
 
           <p className="note">
-            {t('First-timer sessions run 20 minutes for {intro}. Prices are proposals while SajuTeller is in preview, and payments aren’t live yet: nothing here charges you.')
-              .replace('{intro}', `${price(OFFERS.introSession.from)} ~ ${price(OFFERS.introSession.to)}`)}
+            {t('First-timer sessions are {minutes} minutes or less and {price} or less; look for the First-timer badge. Prices are samples while SajuTeller is in preview, and payments aren’t live yet: nothing here charges you.')
+              .replace('{minutes}', String(OFFERS.introSession.maxMinutes)).replace('{price}', price(OFFERS.introSession.to))}
           </p>
 
           <div className="actions">
             <ButtonLink to="/today-fortune">{t('Start with today’s fortune, free')}<ArrowRightIcon/></ButtonLink>
-            <ButtonLink to="/search" $secondary>{t('Find a reading in Seoul')}</ButtonLink>
+            <ButtonLink to={`/experiences?budget=${OFFERS.introSession.to}`} $secondary>{t('See first-timer sessions')}</ButtonLink>
           </div>
         </Root>
       </Wrap>

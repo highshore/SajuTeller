@@ -8,8 +8,9 @@
 export const OFFERS = {
   report: { name: 'Full reading', price: 4900 },
   travelPass: { name: 'Travel pass', price: 9900 },
-  introSession: { name: 'First-timer session (20 min)', from: 25000, to: 30000 },
-  session: { name: 'Full session', from: 50000, to: 120000 },
+  /** Any session of 30 minutes or less at ₩30,000 or less counts as a first-timer session (REQ-20). */
+  introSession: { name: 'First-timer session', maxMinutes: 30, from: 25000, to: 30000 },
+  session: { name: 'In-person session', from: 25000, to: 190000 },
 } as const;
 export type OfferKey = keyof typeof OFFERS;
 
@@ -28,7 +29,8 @@ export const PLAN_ROWS: PlanRow[] = [
   { feature: 'Couple compatibility', free: 'Your compatibility reading for two birth dates', paid: 'A detailed reading for the two of you', offer: 'report', soon: true },
   { feature: 'Korean name', free: 'Your name in Hangul and Hanja, with the meaning of each character', paid: 'A printable name certificate (PDF)', offer: 'report', soon: true },
   { feature: 'Finding a studio', free: 'Map, matching with reasons, total before you request', paid: 'Browsing stays free', offer: null },
-  { feature: 'In-person session', free: 'Send a request; cancel free while it is under review', paid: 'A first-timer or full session with live interpretation', offer: 'session' },
+  { feature: 'In-person session', free: 'Send a request; cancel free while it is under review', paid: 'A first-timer session (30 min or less, ₩30,000 or less) or a longer session, with live interpretation', offer: 'session' },
+  { feature: 'Your reader', free: 'Background, years of practice, languages and specialties before you book', paid: 'Always free', offer: null },
 ];
 
 /** Price words for an offer in the viewer's language, using the app's KRW formatter. */
@@ -120,4 +122,30 @@ export function lockStep(state: LockState, action: LockAction): LockState {
   if (state === 'asking' && action === 'confirm') return 'open';
   if (state === 'asking' && action === 'cancel') return 'closed';
   return state;
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* First-timer sessions (REQ-20, 2nd interview: "사주는 비싸다"). Defined from the catalogue itself,  */
+/* so the badge appears only where a studio really offers a short, low-priced session.              */
+/* ------------------------------------------------------------------------------------------------ */
+
+export function isFirstTimerSession(session: { duration_minutes: number; price: number }): boolean {
+  return session.duration_minutes <= OFFERS.introSession.maxMinutes && session.price <= OFFERS.introSession.to;
+}
+/** A studio card shows the badge when its shortest session and its starting price both qualify. */
+export function offersFirstTimer(studio: { base_price: number; min_duration_minutes: number }): boolean {
+  return isFirstTimerSession({ duration_minutes: studio.min_duration_minutes, price: studio.base_price });
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+/* Reader profile (REQ-20, 2nd interview: "사주 선생님이 어떤 사람인지 알고 싶다").                     */
+/* ------------------------------------------------------------------------------------------------ */
+
+/** The languages a reader speaks, as display names in a stable order (Korean first), unknown codes dropped. */
+export function readerLanguages(codes: string[] | null | undefined, names: Record<string, string>): string[] {
+  const order = ['ko', 'en', 'zh', 'ja', 'es'];
+  return [...new Set(codes ?? [])]
+    .filter(code => names[code])
+    .sort((a, b) => (order.indexOf(a) + 100) % 100 - (order.indexOf(b) + 100) % 100)
+    .map(code => names[code]);
 }

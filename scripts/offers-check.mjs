@@ -8,6 +8,18 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 5187 } });
+// A sample studio with one first-timer session (30 min, ₩25,000) and one longer session, plus its reader.
+const studio = { id: '22222222-2222-4222-8222-222222222222', slug: 'qa-first-timer', name: 'Moon Gate Saju', name_ko: '문게이트 사주', latitude: 37.575, longitude: 126.983,
+  tagline: 'A gentle first reading', description: 'A second-floor room above a tea shop, set up for first-timers.', neighborhood: 'Insadong', district: 'Jongno-gu', city: 'Seoul',
+  address_line1: 'Illustrative location', phone: null, email: null, website: null, nearest_station: 'Anguk', station_walk_minutes: 4, base_price: 25000, min_duration_minutes: 30,
+  max_guests: 1, min_age: 0, specialties: ['general', 'career'], modalities: ['saju'], ai_interpretation_available: true, wheelchair_accessible: false, average_rating: 0, review_count: 0,
+  is_mock: true, demo_chat_enabled: false, verified: false, is_featured: true, studio_images: [], studio_languages: [{ language_code: 'ko', support_type: 'native' }, { language_code: 'en', support_type: 'interpreter' }] };
+const services = [
+  { id: 'first', studio_id: studio.id, name: 'First Saju Reading', description: 'A short introduction for first-timers.', duration_minutes: 30, price: 25000, max_guests: 1, requires_birth_date: true, birth_time_recommended: false },
+  { id: 'full', studio_id: studio.id, name: 'Four Pillars Reading', description: 'Your chart laid out pillar by pillar.', duration_minutes: 60, price: 60000, max_guests: 1, requires_birth_date: true, birth_time_recommended: true },
+];
+const reader = { id: 'reader', display_name: 'Seo-yeon Park', display_name_ko: '박서연', title: 'Myeongri reader', bio: 'Trained under a Jongno master for eight years and now explains charts in plain language.',
+  bio_i18n: null, avatar_url: null, years_experience: 14, languages: ['en', 'ko', 'en'], specialties: ['career', 'wealth'] };
 await server.listen();
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const out = '/tmp/saju-offers-qa';
@@ -15,11 +27,18 @@ await mkdir(out, { recursive: true });
 const base = 'http://127.0.0.1:5187';
 
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  const phone = page;
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route(/https:\/\/(fonts\.|images\.)/, r => r.abort());
-  await page.route('https://jbwuefecydjkieplftia.supabase.co/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await page.route('https://jbwuefecydjkieplftia.supabase.co/**', route => {
+    const path = new URL(route.request().url()).pathname;
+    const body = path.endsWith('/saju_studios') ? [studio] : path.endsWith('/studio_services') ? services : path.endsWith('/studio_practitioners') ? [reader] : [];
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  // Phone-sized shots for the Cycle 3 deck (viewport only, 2x).
+  const shot = async (name, locator) => { if (locator) await locator.evaluate(el => el.scrollIntoView({ block: 'start' })); await page.evaluate(() => window.scrollBy(0, -72)); await page.waitForTimeout(250); await phone.screenshot({ path: `${out}/${name}.png` }); };
   const noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'document overflow');
 
   // A remembered profile pre-fills the form; the reading appears after the short generation wait.

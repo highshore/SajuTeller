@@ -38,6 +38,7 @@ const Studio = lazy(() => import("./routes/studio"));
 const Onboarding = lazy(() => import("./routes/onboarding"));
 const Legal = lazy(() => import("./routes/legal"));
 const Couple = lazy(() => import("./routes/couple"));
+const Pricing = lazy(() => import("./routes/pricing"));
 import AuthFlow from "./components/auth-flow";
 
 const router = createBrowserRouter([
@@ -81,6 +82,7 @@ const router = createBrowserRouter([
       { path: "name-creation", element: <NameCreation /> },
       { path: "face-reading", element: <FaceReading /> },
       { path: "couple", element: <Couple /> },
+      { path: "pricing", element: <Pricing /> },
       { path: "business", element: <Navigate to="/experiences" replace /> },
       { path: "business/:id", element: <BusinessDetail /> },
       { path: "business/:id/booking", element: <Booking /> },

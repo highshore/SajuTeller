@@ -7,14 +7,15 @@ import { styled } from 'styled-components';
 import { BanknotesIcon, ChatBubbleLeftRightIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, HeartIcon, LanguageIcon, MapPinIcon, ShareIcon, UsersIcon } from '@heroicons/react/24/outline';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { supabase } from '../supabase';
-import { money, supportLabel, useSaved, useStudios, type Review, type Service } from '../product/data';
+import { languageNames, money, supportLabel, useSaved, useStudios, type Review, type Service } from '../product/data';
+import { isFirstTimerSession, readerLanguages } from '../product/offers';
 import { Button, ButtonLink, Empty, Notice, Page, Wrap } from '../product/ui';
 import { useI18n } from '../i18n/i18n';
 import { Card, Check, CheckList, PreviewBanner, Screen, StickyBar } from '../components/studio/studio-ui';
 import { languageLabel } from '../components/studio/request-helpers';
 
 // Figma: "03 Studio — Detail (accepting requests)" (139:461) and "03b Studio — Preview state" (148:1236).
-type Reader={id:string;display_name:string;display_name_ko:string;title:string;bio:string;bio_i18n?:Record<string,string>;avatar_url:string|null;years_experience:number|null};
+type Reader={id:string;display_name:string;display_name_ko:string;title:string;bio:string;bio_i18n?:Record<string,string>;avatar_url:string|null;years_experience:number|null;languages?:string[]|null;specialties?:string[]|null};
 
 const Detail=styled.div`
   .toolbar{display:flex;justify-content:space-between;align-items:center;margin:4px -10px 4px;}
@@ -36,6 +37,7 @@ const Detail=styled.div`
   .sessions{display:grid;gap:8px;margin-top:16px;}
   .session{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--st-line);border-radius:12px;background:var(--st-surface);cursor:pointer;min-height:56px;}
   .session input{position:absolute;opacity:0;pointer-events:none;}
+  .session .first{font-style:normal;font-weight:650;color:var(--st-action);}
   .session:has(input:checked){border-color:var(--st-brand);box-shadow:inset 0 0 0 1px var(--st-brand);}
   .session:has(input:focus-visible){outline:2px solid var(--st-action);outline-offset:2px;}
   .session b{display:block;font-size:15px;font-weight:600;line-height:1.35;}
@@ -91,7 +93,7 @@ export default function Experience(){
  const finished=(section:'services'|'reviews'|'reader')=>{if(alive)setPending(previous=>({...previous,[section]:false}));};
  void Promise.resolve(supabase.from('studio_services').select('id,studio_id,name,description,duration_minutes,price,max_guests,requires_birth_date,birth_time_recommended').eq('studio_id',studio.id).eq('active',true).order('sort_order')).then(({data,error})=>{if(error)throw error;if(alive){setServices(data||[]);setServiceId(data?.[0]?.id||'');}}).catch(()=>failed('services')).finally(()=>finished('services'));
  void Promise.resolve(supabase.from('studio_reviews').select('id,reviewer_display_name,rating,body,title,is_mock,verified_booking').eq('studio_id',studio.id).eq('status','published').order('created_at',{ascending:false}).limit(6)).then(({data,error})=>{if(error)throw error;if(alive)setReviews(data||[]);}).catch(()=>failed('reviews')).finally(()=>finished('reviews'));
- void Promise.resolve(supabase.from('studio_practitioners').select('id,display_name,display_name_ko,title,bio,bio_i18n,avatar_url,years_experience').eq('studio_id',studio.id).eq('is_active',true).order('is_primary',{ascending:false}).limit(1).maybeSingle()).then(({data,error})=>{if(error)throw error;if(alive)setReader(data);}).catch(()=>failed('reader')).finally(()=>finished('reader'));
+ void Promise.resolve(supabase.from('studio_practitioners').select('id,display_name,display_name_ko,title,bio,bio_i18n,avatar_url,years_experience,languages,specialties').eq('studio_id',studio.id).eq('is_active',true).order('is_primary',{ascending:false}).limit(1).maybeSingle()).then(({data,error})=>{if(error)throw error;if(alive)setReader(data);}).catch(()=>failed('reader')).finally(()=>finished('reader'));
  return()=>{alive=false;};},[studio,retry]);
  const sectionError=<Notice role="alert">{t('Some reading details could not be loaded. Please try again.')} <Button $secondary onClick={()=>setRetry(x=>x+1)}>{t('Retry')}</Button></Notice>;
  if(loading)return <Page><Wrap><LoadingScreen label="Loading your experience…"/></Wrap></Page>;
@@ -128,7 +130,7 @@ export default function Experience(){
   </div>
   {studio.studio_languages.length>0&&<p className="faint" style={{marginTop:10}}>{studio.studio_languages.map(l=>`${languageLabel(l.language_code)}: ${t(supportLabel(l.support_type))}`).join(' · ')}</p>}
   {sectionErrors.services&&<div style={{marginTop:16}}>{sectionError}</div>}
-  {services.length>1&&<fieldset className="sessions" style={{border:0,padding:0}}><legend className="faint" style={{marginBottom:8}}>{t('Choose your session')}</legend>{services.map(v=><label className="session" key={v.id}><input type="radio" name="session" value={v.id} checked={v.id===serviceId} onChange={()=>setServiceId(v.id)}/><span><b>{t(v.name)}</b><small>{v.duration_minutes} {t('min')}</small></span><em>{money(v.price,language)}</em></label>)}</fieldset>}
+  {services.length>1&&<fieldset className="sessions" style={{border:0,padding:0}}><legend className="faint" style={{marginBottom:8}}>{t('Choose your session')}</legend>{services.map(v=><label className="session" key={v.id}><input type="radio" name="session" value={v.id} checked={v.id===serviceId} onChange={()=>setServiceId(v.id)}/><span><b>{t(v.name)}</b><small>{v.duration_minutes} {t('min')}{isFirstTimerSession(v)&&<i className="first"> · {t('First-timer')}</i>}</small></span><em>{money(v.price,language)}</em></label>)}</fieldset>}
   <hr className="rule"/>
   <section><h2>{t('What happens in your session')}</h2>
    {(service?.description||studio.description)&&<p className="muted" style={{marginBottom:18}}>{t(service?.description||'')||studio.description_i18n?.[language]||studio.description}</p>}
@@ -140,9 +142,11 @@ export default function Experience(){
    {pending.reader?<TextSkeleton/>:sectionErrors.reader?sectionError:reader?<>
     <div className="reader">{reader.avatar_url&&!studio.is_mock?<img className="avatar" src={reader.avatar_url} alt="" onError={e=>{e.currentTarget.style.display='none';}}/>:<span className="avatar" aria-hidden="true">{(reader.display_name_ko||reader.display_name).slice(0,1)}</span>}<div><b>{readerName}</b><p>{[reader.title?t(reader.title):t('Saju practitioner'),reader.years_experience!==null?`${reader.years_experience} ${t('years of practice')}`:''].filter(Boolean).join(' · ')}</p></div></div>
     {(reader.bio_i18n?.[language]||reader.bio)&&<p className="muted bio">{reader.bio_i18n?.[language]||reader.bio}</p>}
+    {readerLanguages(reader.languages,languageNames).length>0&&<p className="muted" data-reader-languages>{t('Speaks {languages}').replace('{languages}',readerLanguages(reader.languages,languageNames).map(n=>t(n)).join(' · '))}</p>}
+    {(reader.specialties?.length??0)>0&&<div className="pills" data-reader-specialties aria-label={t('Reader’s specialties')}>{reader.specialties!.map(topic=><span className="pill" key={topic}>{t(topic.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()))}</span>)}</div>}
     <p className="faint" style={{marginTop:12}}>{t(studio.is_mock?'This reader profile is illustrative.':'Background is provided by the studio.')}</p>
    </>:<p className="muted">{t('Reader details will be shared by the studio.')}</p>}
-   {studio.specialties.length>0&&<div className="pills">{studio.specialties.map(topic=><span className="pill" key={topic}>{t(topic.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()))}</span>)}</div>}
+   {!(reader?.specialties?.length)&&studio.specialties.length>0&&<div className="pills">{studio.specialties.map(topic=><span className="pill" key={topic}>{t(topic.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()))}</span>)}</div>}
    {(!studio.is_mock||studio.demo_chat_enabled)&&<Link className="text-link" to={`/messages?studio=${studio.id}`} style={{marginTop:8}}><ChatBubbleLeftRightIcon/>{t(studio.is_mock?'Chat with the demo host (automated)':'Message the studio')}</Link>}
   </section>
   <hr className="rule"/>

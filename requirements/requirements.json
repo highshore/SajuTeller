@@ -452,6 +452,68 @@
           "text": "Outside matched mode, filtering is unchanged (AC-03a)."
         }
       ]
+    },
+    {
+      "id": "REQ-18",
+      "behavior": "BH-18",
+      "design": [
+        "COM-5"
+      ],
+      "title": "Free vs paid: free summary, locked full reading, one price list (Cycle 3 feedback)",
+      "criteria": [
+        {
+          "id": "AC-18a",
+          "text": "Today's fortune keeps the score, overall reading and details free; work, love, money, health and the advice sit behind a Full reading lock that names its price (₩4,900); the Travel pass is ₩9,900."
+        },
+        {
+          "id": "AC-18b",
+          "text": "Payments are not live: opening a lock never charges or asks for card details, says so before opening, and labels the opened content as a preview with no charge. Locked content is blurred, hidden from screen readers and not focusable."
+        },
+        {
+          "id": "AC-18c",
+          "text": "/pricing lists, for every feature, what is free and what is paid, with prices taken from the same source as the in-app locks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "behavior": "BH-19",
+      "design": [
+        "COM-5"
+      ],
+      "title": "Lucky route: the fortune's lucky direction as real places in Seoul (Cycle 3 feedback)",
+      "criteria": [
+        {
+          "id": "AC-19a",
+          "text": "The lucky direction (북·동·남·서) maps to three public places that lie in that direction from Gwanghwamun (within 60 degrees); any other value shows no route."
+        },
+        {
+          "id": "AC-19b",
+          "text": "The same birth date and day always give the same route; the full route visits each of the three places once, starting from the place shown for free."
+        },
+        {
+          "id": "AC-19c",
+          "text": "The free card shows the direction and one place with a maps link; the full-day route sits behind the Travel pass lock. No shop or offer is shown until a real partner exists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "behavior": "BH-20",
+      "design": [
+        "COM-1"
+      ],
+      "title": "First-timer sessions and reader profiles (Cycle 3, 2nd interview)",
+      "criteria": [
+        {
+          "id": "AC-20a",
+          "text": "A session of 30 minutes or less at ₩30,000 or less is marked First-timer on the studio page; a studio card shows the First-timer badge when its shortest session and starting price both qualify; the price filter offers 'Up to ₩30,000'."
+        },
+        {
+          "id": "AC-20b",
+          "text": "The reader section shows the reader's background, years of practice, the languages they speak (Korean first, no duplicates) and their specialties, free to read before booking."
+        }
+      ]
     }
   ],
   "quality": [

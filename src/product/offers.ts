@@ -20,13 +20,13 @@ export const READING_SPLIT = {
 } as const;
 
 /** One row of the /pricing table: what anyone gets for free, what a purchase opens, and which offer prices it. */
-export type PlanRow = { feature: string; free: string; paid: string; offer: OfferKey | null; isNew?: boolean };
+export type PlanRow = { feature: string; free: string; paid: string; offer: OfferKey | null; isNew?: boolean; soon?: boolean };
 export const PLAN_ROWS: PlanRow[] = [
   { feature: 'Today’s fortune', free: 'Score out of 100, five-day trend and why', paid: 'Work, love, money and health in full', offer: 'report' },
   { feature: 'Lucky route', free: 'Today’s lucky direction and one place to go', paid: 'A full-day route for every day of your trip', offer: 'travelPass', isNew: true },
   { feature: 'Travelling together', free: 'Compare today with up to 3 companions', paid: 'Included in the free version', offer: null },
-  { feature: 'Couple compatibility', free: 'A short compatibility summary', paid: 'A detailed reading for the two of you', offer: 'report' },
-  { feature: 'Korean name', free: 'Your name in Hangul and how to say it', paid: 'The meaning of each Hanja and a name certificate (PDF)', offer: 'report' },
+  { feature: 'Couple compatibility', free: 'Your compatibility reading for two birth dates', paid: 'A detailed reading for the two of you', offer: 'report', soon: true },
+  { feature: 'Korean name', free: 'Your name in Hangul and Hanja, with the meaning of each character', paid: 'A printable name certificate (PDF)', offer: 'report', soon: true },
   { feature: 'Finding a studio', free: 'Map, matching with reasons, total before you request', paid: 'Browsing stays free', offer: null },
   { feature: 'In-person session', free: 'Send a request; cancel free while it is under review', paid: 'A first-timer or full session with live interpretation', offer: 'session' },
 ];

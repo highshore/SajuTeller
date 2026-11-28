@@ -23,6 +23,7 @@ const Root = styled.div`
   .paid svg { color: var(--st-action); }
   .price { display: block; margin-top: 2px; font-weight: 650; color: var(--st-action); }
   .included { color: var(--st-faint); }
+  .soon { font-weight: 500; color: var(--st-faint); }
   .note { margin: 20px 0; padding: 16px; border-radius: 14px; background: var(--st-elevated); font-size: 13px; line-height: 1.55; color: var(--st-muted); }
   .actions { display: grid; gap: 10px; }
 `;
@@ -54,7 +55,7 @@ export default function Pricing() {
                     <span>
                       <span className="label">{t('Paid')}</span>
                       <span className={row.offer ? undefined : 'included'}>{t(row.paid)}</span>
-                      {label && row.offer && <span className="price">{t(OFFERS[row.offer].name)} · {label}</span>}
+                      {label && row.offer && <span className="price">{t(OFFERS[row.offer].name)} · {label}{row.soon && <span className="soon"> · {t('Coming soon')}</span>}</span>}
                     </span>
                   </div>
                 </li>

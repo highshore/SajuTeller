@@ -1,0 +1,101 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "environment": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 2
+    },
+    "locale": "en-US",
+    "timezone": "Asia/Seoul"
+  },
+  "capture": {
+    "after_each_step": [
+      "screenshot"
+    ],
+    "at_end": [
+      "url"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  },
+  "start_url": {
+    "url": "http://localhost:5174/sign-in?next=/trips"
+  },
+  "actions": [
+    {
+      "step_id": "sign-in-load",
+      "action": "wait_for_timeout",
+      "duration_ms": 3000
+    },
+    {
+      "step_id": "choose-email",
+      "action": "click",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Continue with email"
+      }
+    },
+    {
+      "step_id": "fill-email",
+      "action": "fill",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "input[name=email]"
+      },
+      "value": {
+        "source": "literal",
+        "value": "traveller@example.test"
+      }
+    },
+    {
+      "step_id": "fill-password",
+      "action": "fill",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "input[name=password]"
+      },
+      "value": {
+        "source": "literal",
+        "value": "local-fixture-only"
+      }
+    },
+    {
+      "step_id": "submit",
+      "action": "press",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "input[name=password]"
+      },
+      "key": "Enter"
+    },
+    {
+      "step_id": "trips",
+      "action": "wait_for_timeout",
+      "duration_ms": 4500
+    },
+    {
+      "step_id": "open-visit-details",
+      "action": "click",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "[aria-label='Two Moons Atelier'] details.visit summary"
+      }
+    },
+    {
+      "step_id": "visit-details",
+      "action": "wait_for_timeout",
+      "duration_ms": 1000
+    }
+  ]
+}

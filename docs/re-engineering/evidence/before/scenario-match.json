@@ -1,0 +1,60 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "start_url": {
+    "url": "http://localhost:5175/experiences?topic=love&language=ja&budget=50000&matched=1"
+  },
+  "environment": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 2
+    },
+    "locale": "en-US",
+    "timezone": "Asia/Seoul"
+  },
+  "actions": [
+    {
+      "step_id": "match-list",
+      "action": "wait_for_timeout",
+      "duration_ms": 3500
+    },
+    {
+      "step_id": "focus-first-card",
+      "action": "click",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": ".count"
+      }
+    },
+    {
+      "step_id": "scroll-first-card",
+      "action": "press",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown"
+    },
+    {
+      "step_id": "first-card",
+      "action": "wait_for_timeout",
+      "duration_ms": 1500
+    }
+  ],
+  "capture": {
+    "after_each_step": [
+      "screenshot"
+    ],
+    "at_end": [
+      "url"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  }
+}

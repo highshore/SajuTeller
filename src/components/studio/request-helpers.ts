@@ -54,3 +54,15 @@ export function composeNotes(message: string, birthDate: string, birthTime: stri
   if (!birth) return body.slice(0, 2000);
   return `${birth}${body ? `\n\n${body}` : ''}`.slice(0, 2000);
 }
+
+/** Party size for a new request: ?guests=n, else the size carried from Today's fortune (st.partySize), else 1. Capped at 8. */
+export const PARTY_KEY = 'st.partySize';
+export function partySize(fromUrl: string | null) {
+  const read = (v: unknown) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 1 ? Math.min(n, 8) : 0; };
+  let stored: unknown = null;
+  try { stored = window.sessionStorage.getItem(PARTY_KEY); } catch { /* storage unavailable */ }
+  return read(fromUrl) || read(stored) || 1;
+}
+export function rememberPartySize(n: number) {
+  try { if (n > 1) window.sessionStorage.setItem(PARTY_KEY, String(Math.min(8, Math.floor(n)))); } catch { /* storage unavailable */ }
+}

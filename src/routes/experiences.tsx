@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 import { AdjustmentsHorizontalIcon, ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
@@ -7,8 +7,12 @@ import { filterStudios, languageNames, topics, useStudios } from '../product/dat
 import { ExperienceCard, Field, Page, Wrap } from '../product/ui';
 import { ChipRow, EmptyState, Lede, PillChip, TitleBlock } from '../components/discovery/ui';
 import { useI18n } from '../i18n/i18n';
+import { rememberPartySize } from '../components/studio/request-helpers';
+import { fitFor, rankByFit, readWish, withoutPreferences } from '../product/fit';
 
 // Studio catalogue, styled like Home's light "Readings in Seoul" section.
+// Matched mode (?matched=1, from Find my reading or the fortune page's concern chips): topic, language and budget
+// rank the list instead of filtering it, and each card says which answers it meets (E9).
 const Catalog = styled.div`
   display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;
   .search{display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 16px;border:1px solid var(--st-accent-line);border-radius:26px;background:var(--st-surface);}
@@ -24,6 +28,7 @@ const Catalog = styled.div`
   .clear{border:0;background:none;padding:0;min-height:44px;color:var(--st-brand);font-size:14px;font-weight:600;cursor:pointer;}
   .note{font-size:13px;line-height:19px;color:var(--st-faint);margin:0;}
   .match-note{padding:12px 14px;border-radius:12px;background:var(--st-elevated);font-size:13px;line-height:19px;color:var(--st-muted);}
+  .match-note a{color:var(--st-brand);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
   .list{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;}
   .list>[data-experience-card]{content-visibility:auto;contain-intrinsic-size:auto 360px;}
   .help{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid var(--st-line);border-radius:16px;color:var(--st-ink);}
@@ -37,7 +42,10 @@ export default function Experiences() {
   const { studios, loading, error, reload } = useStudios();
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const found = filterStudios(studios, params);
+  const wish = readWish(params);
+  const found = filterStudios(studios, wish ? withoutPreferences(params) : params);
+  const rows = wish ? (params.get('sort') ? found.map(studio => ({ studio, fit: fitFor(studio, wish) })) : rankByFit(found, wish)) : found.map(studio => ({ studio, fit: undefined }));
+  useEffect(() => { rememberPartySize(Number(params.get('guests'))); }, [params]);
   const set = (key: string, value: string) => setParams(old => { const next = new URLSearchParams(old); if (value) next.set(key, value); else next.delete(key); return next; });
   const areas = [...new Set(studios.map(s => s.neighborhood))].sort();
   const active = ['area', 'language', 'budget'].filter(k => params.get(k)).length;
@@ -73,16 +81,17 @@ export default function Experiences() {
       <Field>{t('Sort by')}<select value={params.get('sort') || ''} onChange={e => set('sort', e.target.value)}><option value="">{t('Featured first')}</option><option value="price">{t('Lowest price')}</option><option value="duration">{t('Shortest session')}</option></select></Field>
     </div>}
 
-    {params.get('matched') && <p className="match-note">{t('Language support varies by studio. Check the details before booking.')}</p>}
+    {Number(params.get('guests')) > 1 && <p className="match-note">{t('Studios that can seat {n} in one session').replace('{n}', String(Math.floor(Number(params.get('guests')))))}</p>}
+    {wish && <p className="match-note">{t('Sorted by how well each studio fits your answers. Studios that miss one are further down, not hidden.')} <Link to="/find-my-reading">{t('Change answers')}</Link></p>}
 
     <div className="bar">
-      <span className="count" aria-live="polite">{loading ? t('Loading…') : t('{count} studios').replace('{count}', String(found.length))}</span>
+      <span className="count" aria-live="polite">{loading ? t('Loading…') : t(wish ? '{count} studios, best fit first' : '{count} studios').replace('{count}', String(rows.length))}</span>
       {params.size > 0 && <button type="button" className="clear" onClick={() => setParams({})}>{t('Clear filters')}</button>}
     </div>
 
     {error ? <EmptyState title="We couldn’t load experiences" body={error} action="Try again" onAction={reload}/>
       : loading ? <div className="list" aria-busy="true" aria-label={t('Loading experiences')}>{[0, 1].map(n => <CardSkeleton key={n}/>)}</div>
-      : found.length ? <div className="list">{found.map(s => <ExperienceCard key={s.id} studio={s}/>)}</div>
+      : rows.length ? <div className="list">{rows.map(({ studio, fit }) => <ExperienceCard key={studio.id} studio={studio} fit={fit}/>)}</div>
       : <EmptyState title="No experiences found" body="Try another neighborhood, language, or budget." action="Clear filters" onAction={() => setParams({})}/>}
 
     {studios.some(s => s.is_mock) && <p className="note">

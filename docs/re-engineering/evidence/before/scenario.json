@@ -1,0 +1,20 @@
+{
+  "browser": {"mode": "launch", "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"},
+  "start_url": {"url": "https://sajuteller.vercel.app/today-fortune"},
+  "environment": {"viewport": {"width": 390, "height": 844, "device_scale_factor": 2}, "locale": "en-US", "timezone": "Asia/Seoul"},
+  "actions": [
+    {"step_id": "fortune-form-wait", "action": "wait_for_timeout", "duration_ms": 3000},
+    {"step_id": "fill-name", "action": "fill", "locator": {"kind": "css", "selector": "#name"}, "value": {"source": "literal", "value": "Alex"}},
+    {"step_id": "fill-birth", "action": "fill", "locator": {"kind": "css", "selector": "#birthDate"}, "value": {"source": "literal", "value": "1998-05-14"}},
+    {"step_id": "time-unknown", "action": "click", "locator": {"kind": "role", "role": "button", "name": "Not sure"}},
+    {"step_id": "submit", "action": "press", "locator": {"kind": "css", "selector": "#birthDate"}, "key": "Enter"},
+    {"step_id": "fortune-result", "action": "wait_for_timeout", "duration_ms": 3000},
+    {"step_id": "goto-studio", "action": "goto", "destination": {"url": "https://sajuteller.vercel.app/business/moon-gate-saju-insadong"}, "wait_until": "load"},
+    {"step_id": "studio-detail", "action": "wait_for_timeout", "duration_ms": 3500},
+    {"step_id": "goto-request", "action": "goto", "destination": {"url": "https://sajuteller.vercel.app/business/moon-gate-saju-insadong/booking"}, "wait_until": "load"},
+    {"step_id": "request-visit", "action": "wait_for_timeout", "duration_ms": 3500},
+    {"step_id": "goto-trips", "action": "goto", "destination": {"url": "https://sajuteller.vercel.app/trips"}, "wait_until": "load"},
+    {"step_id": "trips", "action": "wait_for_timeout", "duration_ms": 3000}
+  ],
+  "capture": {"after_each_step": ["screenshot"], "at_end": ["url"], "events": ["page-errors"]}
+}

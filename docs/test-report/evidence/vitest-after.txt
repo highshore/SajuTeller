@@ -1,0 +1,33 @@
+
+ RUN  v3.2.4 /Users/ksk/projects/SajuTeller
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ src/components/live/session-policy.test.ts (14 tests) 4ms
+ ✓ src/components/live/language.test.ts (12 tests) 3ms
+ ✓ src/components/home/galaxy.test.ts (3 tests) 20ms
+ ✓ api/realtime-session.test.ts (6 tests) 14ms
+ ✓ api/session-notes.test.ts (3 tests) 16ms
+ ✓ src/components/live/qr.test.ts (3 tests) 30ms
+ ✓ api/korean-name.test.ts (14 tests) 24ms
+ ✓ api/face-reading.test.ts (18 tests) 185ms
+ ✓ src/product/saju.test.ts (61 tests) 267ms
+ ✓ src/components/live/companion.test.ts (2 tests) 9ms
+ ✓ src/components/live/glossary.test.ts (3 tests) 4ms
+ ✓ src/services/face-reading.test.ts (2 tests) 6ms
+ ✓ src/components/couple/store.test.ts (1 test) 4ms
+ ✓ src/product/data.test.ts (23 tests) 5ms
+ ✓ src/components/live/face.test.ts (1 test) 2ms
+ ✓ src/components/live/notes.test.ts (2 tests) 5ms
+ ✓ src/components/studio/request-helpers.test.ts (7 tests) 8ms
+ ✓ src/components/live/transcript-store.test.ts (4 tests) 3ms
+ ✓ src/components/live/eval-scoring.test.ts (3 tests) 3ms
+ ✓ src/services/openai.test.ts (1 test) 8ms
+ ✓ src/i18n/translations.test.ts (2 tests) 9ms
+ ✓ src/components/readings/elements.test.ts (2 tests) 11ms
+ ✓ src/components/live/group-turns.test.ts (2 tests) 3ms
+
+ Test Files  23 passed (23)
+      Tests  189 passed (189)
+   Start at  15:55:51
+   Duration  1.42s (transform 878ms, setup 0ms, collect 1.75s, tests 643ms, environment 3ms, prepare 1.88s)
+

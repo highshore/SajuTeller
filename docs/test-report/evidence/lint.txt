@@ -1,0 +1,221 @@
+
+/Users/ksk/projects/SajuTeller/src/hooks/useRealtimeAgent.ts
+   140:13  error    'pcm16ToWav' is assigned a value but never used                                                                      @typescript-eslint/no-unused-vars
+   176:84  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   264:20  error    'error' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+   312:43  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   339:34  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   340:31  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   409:53  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   418:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   435:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   442:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   442:92  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   484:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   492:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   499:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   499:66  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   559:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   559:69  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   586:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   586:64  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   593:28  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   594:25  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   627:28  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   628:25  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   663:19  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   663:58  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   713:21  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   848:67  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  1028:6   warning  React Hook useCallback has a missing dependency: 'isUserSpeaking'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  1053:16  error    'error' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+
+/Users/ksk/projects/SajuTeller/src/i18n/i18n.tsx
+  1622:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/ksk/projects/SajuTeller/src/routes/admin-broadcast.tsx
+  76:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/src/routes/booking.tsx
+   191:7   error  'BusinessName' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   310:7   error  'Select' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   424:7   error  'ButtonGroup' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   815:9   error  'monthNames' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  1161:19  error  'setLoading' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  1238:33  error  Unnecessary escape character: \+                   no-useless-escape
+  1238:35  error  Unnecessary escape character: \(                   no-useless-escape
+  1238:37  error  Unnecessary escape character: \)                   no-useless-escape
+  1542:37  error  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  1580:37  error  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/src/routes/business_detail.tsx
+     6:8   error  'homeBg' is defined but never used                        @typescript-eslint/no-unused-vars
+    11:3   error  'EnvelopeIcon' is defined but never used                  @typescript-eslint/no-unused-vars
+    12:3   error  'GlobeAltIcon' is defined but never used                  @typescript-eslint/no-unused-vars
+    21:3   error  'ChatBubbleLeftRightIcon' is defined but never used       @typescript-eslint/no-unused-vars
+   118:7   error  'GalleryContainer' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   223:7   error  'GalleryNavButton' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   248:7   error  'BusinessInfoHeader' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   253:7   error  'BusinessName' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   260:7   error  'BusinessAddress' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   269:7   error  'BusinessRating' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   276:7   error  'StarIcon' is assigned a value but never used             @typescript-eslint/no-unused-vars
+   281:7   error  'BusinessRatingText' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   286:7   error  'BusinessInfoRow' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   292:7   error  'BusinessHours' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   299:7   error  'ScrollNavigation' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   319:7   error  'NavButtons' is assigned a value but never used           @typescript-eslint/no-unused-vars
+   334:7   error  'NavButton' is assigned a value but never used            @typescript-eslint/no-unused-vars
+   359:7   error  'NavPriceSection' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   370:7   error  'PriceDisplay' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   750:7   error  'ReviewSummaryHeader' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   757:7   error  'OverallScore' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   763:7   error  'ScoreLabel' is assigned a value but never used           @typescript-eslint/no-unused-vars
+   770:7   error  'ReviewCount' is assigned a value but never used          @typescript-eslint/no-unused-vars
+   778:7   error  'ReviewCategories' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   785:7   error  'ReviewCategory' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   792:7   error  'CategoryName' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   796:7   error  'CategoryScore' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   821:7   error  'MapAddressOverlay' is assigned a value but never used    @typescript-eslint/no-unused-vars
+   848:7   error  'MapButton' is assigned a value but never used            @typescript-eslint/no-unused-vars
+   864:7   error  'LocationRating' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   868:7   error  'LocationScore' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   875:7   error  'LocationLabel' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   881:7   error  'ContentSection' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   897:7   error  'BackButton' is assigned a value but never used           @typescript-eslint/no-unused-vars
+   921:7   error  'BusinessIcon' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   926:7   error  'BusinessTitle' is assigned a value but never used        @typescript-eslint/no-unused-vars
+   933:7   error  'BusinessSubtitle' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   939:7   error  'Content' is assigned a value but never used              @typescript-eslint/no-unused-vars
+   943:7   error  'InfoGrid' is assigned a value but never used             @typescript-eslint/no-unused-vars
+   957:7   error  'Description' is assigned a value but never used          @typescript-eslint/no-unused-vars
+   964:7   error  'FeaturesList' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   970:7   error  'FeatureItem' is assigned a value but never used          @typescript-eslint/no-unused-vars
+   982:7   error  'FeatureIcon' is assigned a value but never used          @typescript-eslint/no-unused-vars
+   986:7   error  'FeatureText' is assigned a value but never used          @typescript-eslint/no-unused-vars
+   990:7   error  'PriceCard' is assigned a value but never used            @typescript-eslint/no-unused-vars
+   999:7   error  'Price' is assigned a value but never used                @typescript-eslint/no-unused-vars
+  1006:7   error  'PriceDescription' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  1011:7   error  'RatingSection' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  1019:7   error  'Stars' is assigned a value but never used                @typescript-eslint/no-unused-vars
+  1029:7   error  'RatingText' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1034:7   error  'BookButton' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1052:7   error  'ContactInfo' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1059:7   error  'ContactItem' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1070:7   error  'ContactIcon' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1075:7   error  'ContactText' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1079:7   error  'ReviewsSection' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  1085:7   error  'ReviewsList' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1091:7   error  'ReviewCard' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1098:7   error  'ReviewHeader' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  1105:7   error  'ReviewerName' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  1110:7   error  'ReviewDate' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1115:7   error  'ReviewRating' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  1121:7   error  'ReviewText' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1247:37  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  1426:7   error  'mockBusinessData' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  1688:25  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  1689:28  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  1720:9   error  'getNoChargeText' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  1731:9   error  'getGuestsText' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  1840:14  error  'err' is defined but never used                           @typescript-eslint/no-unused-vars
+  1861:9   error  'totalImages' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  1862:9   error  'maxIndex' is assigned a value but never used             @typescript-eslint/no-unused-vars
+  1865:9   error  'getTranslateX' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  2002:53  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2054:9   error  'handleBack' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  2087:9   error  'handlePrevImage' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  2106:9   error  'handleNextImage' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  2147:9   error  'scrollToSection' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  2196:71  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2196:84  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2207:35  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2212:41  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2228:44  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2232:33  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2236:43  error  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  2279:9   error  'renderStars' is assigned a value but never used          @typescript-eslint/no-unused-vars
+
+/Users/ksk/projects/SajuTeller/src/routes/locations.tsx
+   252:7   error    'Title' is assigned a value but never used                                                                                              @typescript-eslint/no-unused-vars
+   257:7   error    'Sub' is assigned a value but never used                                                                                                @typescript-eslint/no-unused-vars
+   262:7   error    'Price' is assigned a value but never used                                                                                              @typescript-eslint/no-unused-vars
+   280:7   error    'CardImage' is assigned a value but never used                                                                                          @typescript-eslint/no-unused-vars
+   525:37  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   576:46  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   595:25  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   596:43  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   597:36  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   599:34  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   662:54  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   676:57  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   713:14  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   736:41  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   741:44  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   762:37  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   796:36  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   808:22  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   809:22  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   828:41  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   831:98  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   894:47  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   899:36  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   900:40  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   901:16  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   912:20  error    Unexpected any. Specify a different type                                                                                                @typescript-eslint/no-explicit-any
+   916:6   warning  React Hook useEffect has missing dependencies: 'showOnlyNearby' and 'userPosition'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  1224:19  error    'place' is assigned a value but never used                                                                                              @typescript-eslint/no-unused-vars
+
+/Users/ksk/projects/SajuTeller/src/routes/payment.tsx
+    1:27  error  'useEffect' is defined but never used   @typescript-eslint/no-unused-vars
+  352:11  error  't' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  469:14  error  'error' is defined but never used       @typescript-eslint/no-unused-vars
+
+/Users/ksk/projects/SajuTeller/src/routes/profile.tsx
+   95:7    error  'Select' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  157:10   error  'showPhoneVerification' is assigned a value but never used                                                    @typescript-eslint/no-unused-vars
+  209:41   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  210:46   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  214:41   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  215:40   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  216:38   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  217:40   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  218:41   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  219:39   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  224:41   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  224:67   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  238:36   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  239:40   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  240:43   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  242:50   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  257:44   error  Unsafe usage of optional chaining. If it short-circuits with 'undefined' the evaluation will throw TypeError  no-unsafe-optional-chaining
+  257:62   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  260:14   error  'e1' is defined but never used                                                                                @typescript-eslint/no-unused-vars
+  274:17   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  289:17   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  299:26   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  330:55   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  333:17   error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  414:127  error  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/src/types/global.d.ts
+  21:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  32:24  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/supabase/functions/broadcast/index.ts
+  168:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  169:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  187:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/supabase/functions/openai-token/index.ts
+  76:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  78:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  90:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/ksk/projects/SajuTeller/supabase/functions/stream-token/index.ts
+   99:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  100:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  133:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 194 problems (192 errors, 2 warnings)
+

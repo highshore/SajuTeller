@@ -1,0 +1,21 @@
+{
+  "browser": {"mode": "launch", "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"},
+  "start_url": {"url": "http://localhost:5173/today-fortune"},
+  "environment": {"viewport": {"width": 390, "height": 844, "device_scale_factor": 2}, "locale": "en-US", "timezone": "Asia/Seoul"},
+  "actions": [
+    {"step_id": "fortune-form-wait", "action": "wait_for_timeout", "duration_ms": 3000},
+    {"step_id": "fill-name", "action": "fill", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "#name"}, "value": {"source": "literal", "value": "Alex"}},
+    {"step_id": "fill-birth", "action": "fill", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "#birthDate"}, "value": {"source": "literal", "value": "1998-05-14"}},
+    {"step_id": "time-unknown", "action": "click", "timeout_ms": 10000, "locator": {"kind": "role", "role": "button", "name": "Not sure"}},
+    {"step_id": "submit", "action": "press", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "#birthDate"}, "key": "Enter"},
+    {"step_id": "fortune-result", "action": "wait_for_timeout", "duration_ms": 3000},
+    {"step_id": "focus-report", "action": "click", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "#daily-report-title"}},
+    {"step_id": "daily-report", "action": "wait_for_timeout", "duration_ms": 800},
+    {"step_id": "fill-companion", "action": "fill", "timeout_ms": 10000, "locator": {"kind": "role", "role": "textbox", "name": "Companion’s name"}, "value": {"source": "literal", "value": "Mina"}},
+    {"step_id": "fill-companion-date", "action": "fill", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "input[aria-label='Companion’s birth date']"}, "value": {"source": "literal", "value": "1996-03-02"}},
+    {"step_id": "add-companion", "action": "click", "timeout_ms": 10000, "locator": {"kind": "role", "role": "button", "name": "Add a companion"}},
+    {"step_id": "focus-together", "action": "click", "timeout_ms": 10000, "locator": {"kind": "css", "selector": "#together-title"}},
+    {"step_id": "travel-together", "action": "wait_for_timeout", "duration_ms": 800}
+  ],
+  "capture": {"after_each_step": ["screenshot"], "at_end": ["url"], "events": ["page-errors"]}
+}

@@ -1,0 +1,20 @@
+3:11:15 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+node:internal/modules/run_main:104
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-map-provider]') to be visible
+
+    at inspect (/Users/ksk/projects/SajuTeller/scripts/responsive-layout-check.mjs:116:17)
+    at async file:///Users/ksk/projects/SajuTeller/scripts/responsive-layout-check.mjs:140:7 {
+  log: [ "  - waiting for locator('[data-map-provider]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v23.9.0

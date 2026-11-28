@@ -68,7 +68,7 @@ try {
     '/', '/experiences', '/search', '/map', '/trips', '/saved', '/face-reading',
     '/studio', '/find-my-reading', '/host', '/support', '/faq', '/learn',
     '/today-fortune', '/name-creation', '/live-translation',
-    '/sign-in', '/sign-up', '/privacy', '/terms', '/refund-policy',
+    '/sign-in', '/sign-up', '/privacy', '/terms', '/refund-policy', '/pricing',
     '/business/' + id, '/business/' + id + '/booking',
   ];
   const criticalRoutes = [

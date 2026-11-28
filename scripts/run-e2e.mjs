@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const checks = [
   'responsive-layout-check', 'auth-check', 'onboarding-check', 'notifications-check', 'global-experience-check',
-  'progressive-rendering-check', 'google-maps-check', 'visual-check', 'business-chat-check',
+  'progressive-rendering-check', 'google-maps-check', 'visual-check', 'business-chat-check', 'offers-check',
 ];
 const only = process.argv.slice(2);
 const results = [];

@@ -1,17 +1,21 @@
 import { TextSkeleton } from '../components/skeleton';
 import { useI18n } from '../i18n/i18n';
 import { useEffect, useState } from 'react';
-import { ArrowRightIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
+import { ArrowRightIcon, CalendarDaysIcon, ChevronRightIcon, MapPinIcon } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
 import { styled } from 'styled-components';
 import { supabase } from '../supabase';
 import { getPlans, removePlan, seoulToday, type PreviewPlan } from '../product/plans';
 import { cover, useAccount, useSaved, useStudios, type Studio } from '../product/data';
 import { ButtonLink, Notice, Page, Wrap } from '../product/ui';
+import { directionsUrl, visitIcs } from '../product/calendar';
+import { languageLabel } from '../components/studio/request-helpers';
 
 // Figma: "07 Trips — Request status" (142:508). A request is never a booking: statuses map 1:1 to the database.
 // Demo requests (to Preview studios) get an automated reply; sajuteller_advance_demo_requests applies replies that are due.
-type Request = { id: string; studio_id: string; requested_date: string; requested_time: string; status: string; guests: number; language: string; created_at?: string; is_demo?: boolean; demo_reply_at?: string | null };
+// E2 (from GetYourGuide's booking details): each open request has "Visit details" — where to go, who is coming,
+// the interpretation language, directions and a calendar file once accepted, and what you can still change.
+type Request = { id: string; studio_id: string; service_id?: string | null; requested_date: string; requested_time: string; status: string; guests: number; language: string; created_at?: string; is_demo?: boolean; demo_reply_at?: string | null };
 type Tab = 'requests' | 'saved' | 'past';
 
 const Root = styled.div`
@@ -59,6 +63,23 @@ const Root = styled.div`
   .empty{padding:28px 4px 8px;}
   .empty h2{font:600 26px/1.15 'Cormorant Garamond',serif;letter-spacing:0;margin:0 0 8px;}
   .empty p{font-size:14px;line-height:1.6;color:var(--st-muted);margin-bottom:18px;}
+  .visit{margin-top:16px;border-top:1px solid var(--st-line);}
+  .visit summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;list-style:none;}
+  .visit summary::-webkit-details-marker{display:none;}
+  .visit summary::after{content:'';width:8px;height:8px;border-right:1.5px solid var(--st-faint);border-bottom:1.5px solid var(--st-faint);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s;}
+  .visit[open] summary::after{transform:rotate(-135deg);margin-top:4px;}
+  .visit dl{display:grid;gap:0;margin:0;}
+  .visit dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--st-line);font-size:14px;line-height:1.5;}
+  .visit dt{color:var(--st-muted);}
+  .visit dd{margin:0;color:var(--st-ink);overflow-wrap:anywhere;}
+  .visit dd small{display:block;font-size:12px;color:var(--st-faint);}
+  .visit .links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+  .visit .links a,.visit .links button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--st-line);border-radius:999px;background:var(--st-surface);color:var(--st-ink);font-size:14px;font-weight:600;cursor:pointer;}
+  .visit .links svg{width:17px;}
+  .visit h4{margin:16px 0 4px;font-size:14px;font-weight:700;}
+  .visit p{font-size:13px;line-height:1.55;color:var(--st-muted);}
+  .visit .change{display:flex;flex-wrap:wrap;gap:16px;}
+  .visit .change a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;color:var(--st-brand);}
   .more{margin-top:28px;border-top:1px solid var(--st-line);}
   .more a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-bottom:1px solid var(--st-line);font-size:15px;font-weight:500;}
   .more a svg{width:18px;color:var(--st-faint);}
@@ -89,6 +110,8 @@ export default function Trips() {
   const { saved } = useSaved();
   const [plans, setPlans] = useState<PreviewPlan[]>(getPlans);
   const [requests, setRequests] = useState<Request[]>([]);
+  // Length of the booked session, by service id; Visit details and the calendar file use it.
+  const [sessionMinutes, setSessionMinutes] = useState<Record<string, number>>({});
   const [owner, setOwner] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -98,8 +121,12 @@ export default function Trips() {
     let live = true;
     if (account) void (async () => {
       await supabase.rpc('sajuteller_advance_demo_requests');
-      const { data, error } = await supabase.from('sajuteller_booking_requests').select('id,studio_id,requested_date,requested_time,status,guests,language,created_at,is_demo,demo_reply_at').eq('user_id', account.id).order('created_at', { ascending: false });
+      const { data, error } = await supabase.from('sajuteller_booking_requests').select('id,studio_id,service_id,requested_date,requested_time,status,guests,language,created_at,is_demo,demo_reply_at').eq('user_id', account.id).order('created_at', { ascending: false });
       if (live) { setRequests(data || []); setOwner(account.id); setError(error ? 'Your requests could not be loaded. Please refresh to try again.' : ''); }
+      const ids = [...new Set((data || []).map(r => r.service_id).filter((id): id is string => Boolean(id)))];
+      if (!ids.length) return;
+      const { data: rows } = await supabase.from('studio_services').select('id,duration_minutes').in('id', ids);
+      if (live && rows) setSessionMinutes(Object.fromEntries(rows.map(x => [x.id, x.duration_minutes])));
     })();
     return () => { live = false; };
   }, [account, refresh]);
@@ -147,12 +174,51 @@ export default function Trips() {
       <Link className="studio" to={`/business/${r.studio_id}`}><Thumb studio={studio}/><div><h2>{studio?.name || t('Saju experience')}</h2><p>{when(r.requested_date, r.requested_time, r.guests)}</p></div></Link>
       <span className={`badge ${tone}`}>{t(label)}</span>{r.is_demo && <span className="badge preview demo">{t('Demo request')}</span>}
       <ol aria-label={t('Request status')}>{steps.map(([title, body, state], i) => <li key={title} className={state} aria-current={state === 'current' ? 'step' : undefined}><span className="n" aria-hidden="true">{i + 1}</span><div><h3>{t(title)}</h3>{body && <p>{i === 0 || i === 3 ? body : t(body)}</p>}</div></li>)}</ol>
+      {visitDetails(r, studio)}
       <div className="actions">
         <ButtonLink className="message" $secondary to={`/messages?studio=${r.studio_id}`}>{t(r.is_demo ? 'Chat with the demo host' : 'Message studio')}</ButtonLink>
         {r.status === 'requested' && <button className="text-action" onClick={() => void cancel(r.id)} disabled={busy === r.id}>{t('Cancel request')}</button>}
       </div>
       <p className="fine">{t(r.is_demo ? 'Demo request to a sample studio. The reply is automated, nothing is booked and no studio expects you.' : accepted ? 'Online payment is not yet available. Contact the studio after confirmation to arrange payment.' : 'Nothing is booked until the studio accepts. You won’t be charged.')}</p>
     </article>;
+  }
+  const minutesOf = (r: Request, studio?: Studio) => (r.service_id && sessionMinutes[r.service_id]) || studio?.min_duration_minutes || 0;
+  function downloadIcs(r: Request, studio?: Studio) {
+    const name = studio?.name || t('Saju experience');
+    const ics = visitIcs({
+      uid: r.id, title: `${r.is_demo ? `${t('Demo')}: ` : ''}${t('Saju reading')} · ${name}`, date: r.requested_date, time: r.requested_time.slice(0, 5),
+      minutes: minutesOf(r, studio) || 60,
+      location: studio ? [studio.address_line1, studio.neighborhood, studio.city].filter(Boolean).join(', ') : '',
+      description: `${t('Interpretation')}: ${languageLabel(r.language)} · ${r.guests} ${t(r.guests === 1 ? 'guest' : 'guests')}`,
+    });
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'sajuteller-visit.ics' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function visitDetails(r: Request, studio?: Studio) {
+    const accepted = r.status === 'confirmed';
+    const station = studio?.nearest_station ? t('{station} Station · {n} min walk').replace('{station}', studio.nearest_station).replace('{n}', String(studio.station_walk_minutes || 0)) : '';
+    return <details className="visit">
+      <summary>{t('Visit details')}</summary>
+      <dl>
+        <div><dt>{t('Where')}</dt><dd>{studio ? `${studio.neighborhood}, ${studio.city}` : t('Seoul')}{station && <small>{station}</small>}<small>{accepted ? (studio?.address_line1 || '') : t('The exact address appears here once the studio accepts.')}</small></dd></div>
+        <div><dt>{t('When')}</dt><dd>{dateLabel(r.requested_date, language)} · {r.requested_time.slice(0, 5)} KST{minutesOf(r, studio) ? <small>{t('About {n} min').replace('{n}', String(minutesOf(r, studio)))}</small> : null}</dd></div>
+        <div><dt>{t('Who')}</dt><dd>{r.guests} {t(r.guests === 1 ? 'guest' : 'guests')}</dd></div>
+        <div><dt>{t('Interpretation')}</dt><dd>{languageLabel(r.language)}</dd></div>
+        <div><dt>{t('Bring')}</dt><dd>{t('Your birth date, and the time if you know it')}</dd></div>
+      </dl>
+      {accepted && <div className="links">
+        {studio && <a href={directionsUrl(studio.latitude, studio.longitude)} target="_blank" rel="noreferrer"><MapPinIcon aria-hidden="true"/>{t('Directions')}</a>}
+        <button type="button" onClick={() => downloadIcs(r, studio)}><CalendarDaysIcon aria-hidden="true"/>{t('Add to calendar')}</button>
+      </div>}
+      {accepted && studio?.is_mock && <p>{t('Sample studio: the location is illustrative, so nobody is there to meet you.')}</p>}
+      <h4>{t('Need to make a change?')}</h4>
+      <p>{t(accepted ? 'To change or cancel an accepted visit, message the studio before you travel. Their own cancellation terms apply.' : 'You can cancel free while the studio is reviewing. Nothing is booked yet.')}</p>
+      <div className="change">
+        <Link to={`/messages?studio=${r.studio_id}`}>{t('Ask for another time')}</Link>
+        <Link to="/support">{t('Get help')}</Link>
+      </div>
+    </details>;
   }
   function pastCard(r: Request) {
     const studio = studioOf(r.studio_id);

@@ -1,0 +1,186 @@
+<!-- First draft only. The Google Doc "SajuTeller Re-engineering 보고서 (Before-After)" is the current version; SajuTeller-re-engineering-report.pdf is its export. -->
+<html><head><meta charset="utf-8"><title>SajuTeller Re-engineering 보고서</title></head><body>
+
+<h1>SajuTeller Re-engineering 보고서: Before / After</h1>
+<p>소프트웨어공학 팀 프로젝트 · 팀 SajuTeller (김수겸, 김시현, 원영민) · 2026년 11월 14일</p>
+
+<h2>1. 요약</h2>
+<p>SajuTeller는 외국인 여행자를 서울의 사주 전문가(스튜디오)와 연결하는 서비스다. 이번 과제에서 우리는 비슷한 iOS 앱 세 개(점신, GetYourGuide, 천명)를 공개 자료로 분석했다. 그중 네 가지 장점을 SajuTeller에 맞게 바꿔 구현했다(E1~E4). 앱을 디컴파일하거나 복제하지 않았고, 역공학 도구 REA는 우리 서비스의 Before/After를 기록하는 데 썼다.</p>
+<ul>
+<li><b>E1 Daily report</b> (점신에서): 오늘의 운세에 0~100 점수, 5일 흐름 그래프, 점수의 근거를 추가했다.</li>
+<li><b>E2 Visit details</b> (GetYourGuide에서): 여행 탭의 요청 카드에 장소·시간·인원·준비물, 길찾기, 캘린더 저장, 변경 안내를 추가했다.</li>
+<li><b>E3 요청 화면 재배치</b> (GetYourGuide에서): 인원과 통역 언어를 날짜보다 먼저 묻고, 가격 × 인원 = 총액과 가장 빠른 날을 보여 준다.</li>
+<li><b>E4 동행자 비교</b> (점신에서): 함께 여행하는 사람(최대 3명)의 오늘 점수를 비교하고, 모두에게 좋은 날과 그 인원이 함께 받을 수 있는 스튜디오로 이어 준다.</li>
+</ul>
+<p>단위 테스트는 189개에서 229개로 늘었고 모두 통과한다. REA 픽셀 비교에서 오늘의 운세 화면은 9.1%가 바뀌었다. 천명 분석에서 나온 후기 구조화, 고민 기반 추천 등은 다음 단계 후보(E8~E11)로 정리했다. E2와 E3는 구현과 단위 테스트까지 마쳤지만, 데이터베이스(Supabase)가 일시 정지되어 브라우저 화면 검증은 아직 못 했다.</p>
+
+<h2>2. 도구 선택과 방법</h2>
+<h3>2.1 도구 선택: REA</h3>
+<p>세 영상(clone-website, Craft Anything / REA 2.0, REA)의 도구 중 REA를 골랐다. 이유는 두 가지다.</p>
+<ul>
+<li>과제의 목적은 복제가 아니라 좋은 점을 가져와 진화시키는 것이다. 웹사이트 복제 도구는 결과물이 대상 서비스의 사본이 되기 쉬워 지적재산권 조건과 맞지 않는다.</li>
+<li>REA는 브라우저 시나리오를 실행하면서 단계마다 화면과 증거(evidence)를 남기고, 두 화면을 픽셀 단위로 비교할 수 있다. 그래서 우리 서비스의 Before/After를 같은 절차로 기록하는 데 맞다.</li>
+</ul>
+
+<h3>2.2 지적재산권 범위</h3>
+<p>처음 고른 대상들은 약관 때문에 제외했다. Creatrip 이용약관 7.3.3은 크롤링·스크래핑·리버스 엔지니어링을, 포스텔러 이용약관 v2.0은 역설계·소스 추출·모방을 금지한다. Apple 표준 EULA도 앱의 리버스 엔지니어링과 소스 추출을 금지한다. 그래서 상용 앱에는 도구를 쓰지 않고 다음 공개 자료만 관찰했다.</p>
+<ul>
+<li>App Store 상품 페이지의 설명과 스크린샷 (점신 10장, 천명 8장)</li>
+<li>Apple iTunes Lookup API의 공개 메타데이터 (평점, 평가 수, 버전)</li>
+<li>Mobbin에 공개된 GetYourGuide 화면 흐름 (체험 상세, 가용성 확인, 예약 상세)</li>
+</ul>
+
+<h3>2.3 진행 절차</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>단계</th><th>한 일</th><th>결과물</th></tr>
+<tr><td>대상 선정</td><td>App Store 평가 수로 널리 쓰이는 앱을 고르고 약관을 확인했다</td><td>점신, GetYourGuide, 천명</td></tr>
+<tr><td>관찰</td><td>공개 화면에서 기능, UI/UX, 비기능 요소를 정리했다</td><td>조사 문서 (docs/re-engineering/research-targets.md)</td></tr>
+<tr><td>비교</td><td>세 앱과 SajuTeller를 기능별로 비교하고 가져올 것과 따라 하지 않을 것을 나눴다</td><td>비교 매트릭스, 후보 E1~E11</td></tr>
+<tr><td>Before 기록</td><td>REA로 배포된 사이트에서 시나리오를 실행해 화면을 캡처했다</td><td>evidence/before</td></tr>
+<tr><td>구현</td><td>E1~E4를 구현하고 요구사항(REQ-15, REQ-16)과 테스트를 추가했다</td><td>코드, 테스트 40개 추가</td></tr>
+<tr><td>After 기록</td><td>같은 시나리오를 로컬 서버에서 실행해 캡처하고 픽셀 비교를 했다</td><td>evidence/after, compare-fortune.json</td></tr>
+</table>
+
+<h2>3. 분석한 서비스</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>앱</th><th>SajuTeller와의 관계</th><th>평가 (스토어)</th><th>가져온 것</th></tr>
+<tr><td>점신</td><td>운세 콘텐츠. 하루 한 번 여는 습관을 만든다</td><td>4.69, 113,984개 (KR)</td><td>오늘 점수와 5일 흐름 그래프, 지인과 운세 비교</td></tr>
+<tr><td>GetYourGuide</td><td>여행 체험 예약. 외국인 여행자가 쓰는 흐름</td><td>4.89, 336,957개 (US)</td><td>인원·언어 먼저 묻는 가용성 단계, 예약 상세 카드</td></tr>
+<tr><td>천명</td><td>검증된 상담사를 고르고 방문 상담을 예약한다. 사업 모델이 가장 가깝다</td><td>4.68, 898개 (KR)</td><td>다음 단계 후보: 구조화된 후기, 고민 기반 추천, 입점 기준 공개</td></tr>
+</table>
+<p>천명의 스토어 평가 수는 적지만, 앱 설명에 따르면 누적 후기가 25만 건 이상이다(천명이 밝힌 수치). 천명은 후기를 "스타일"(예: 따뜻한, 해결책을 주는)과 "고민"(예: 직장, 재회) 태그로 나누고 건수를 칩으로 보여 준다. 또 관심 고민을 고르면 상담사 목록이 다시 정렬되고, 상담 내용을 AI가 기록해 주는 상담노트가 있다. 반면 궁합 %의 계산 근거와 "독보적 정확도"의 근거는 공개하지 않는다.</p>
+
+<h2>4. Before: 기존 SajuTeller</h2>
+<p>기준은 main 브랜치 커밋 f204229이다.</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>구분</th><th>내용</th></tr>
+<tr><td>UI/UX</td><td>
+<ul>
+<li>오늘의 운세는 나의 오행과 오늘의 오행이 만나는 그림, 한 문단의 풀이, 행운 색·숫자·음식·방향을 보여 줬다. 점수나 다른 날과의 비교는 없었다.</li>
+<li>요청 화면은 세션 → 날짜 → 시간 → 인원 → 통역 언어 순이었다. 날짜를 고른 뒤에야 인원과 언어를 정했고, 인원에 따른 총액은 보이지 않았다.</li>
+<li>여행 탭의 요청 카드는 상태(대기·수락·거절·취소)와 취소 버튼만 있었다.</li>
+</ul></td></tr>
+<tr><td>기능</td><td>
+<ul>
+<li>운세 결과에서 스튜디오 예약으로 가는 링크는 있었지만 함께 여행하는 사람을 고려하지 않았다.</li>
+<li>스튜디오 목록 필터는 주제, 지역, 언어, 예산뿐이었다.</li>
+<li>수락된 방문을 캘린더에 넣거나 길찾기로 바로 여는 기능이 없었다.</li>
+</ul></td></tr>
+<tr><td>비기능</td><td>5개 언어(영어, 한국어, 중국어, 일본어, 스페인어), 430px 모바일 단일 칼럼, 결제 미구현을 명시, 가짜 후기·실적 없음. 단위 테스트 189개.</td></tr>
+</table>
+{{fig0}}
+<p>그림 1. Before 화면 (REA 캡처, 배포 사이트). 왼쪽은 운세 입력, 오른쪽은 로그인 전 여행 탭이다. 스튜디오 상세와 요청 화면도 캡처했지만 데이터베이스 일시 정지로 오류 화면만 기록되어 싣지 않았다.</p>
+
+<h2>5. After: 바뀐 SajuTeller</h2>
+
+<h3>5.1 E1 Daily report (출처: 점신 보고서)</h3>
+<p>점신은 홈에서 오늘 점수와 그제~모레 곡선 그래프를 보여 준다. 우리는 점수를 그대로 가져오지 않고 근거를 함께 보여 주도록 바꿨다. 외국인 여행자는 사주에 익숙하지 않아서, 숫자만 있으면 믿기 어렵기 때문이다.</p>
+<ul>
+<li>점수는 사주 계산(saju.ts)으로 정해진다. 오늘의 오행이 나의 오행을 생해 주면 80, 같으면 70, 내가 극하면 64, 내가 생해 주면 56, 나를 극하면 46이 기본 점수다.</li>
+<li>여기에 일지가 육합이면 +12, 육충이면 −14, 천간합이면 +8을 더하고 0~100으로 자른다.</li>
+<li>80점 이상은 "A bright day", 65점 이상은 "A good day" 같은 이름을 붙인다.</li>
+<li>"Why this score" 목록이 각 항목과 점수를 보여 준다. 같은 생년월일은 항상 같은 점수를 받는다.</li>
+</ul>
+{{fig1}}
+<p>그림 2. 오늘의 운세 결과 화면 Before / After (REA 캡처, 같은 입력). REA 픽셀 비교: 1,316,640픽셀 중 120,168픽셀(9.1%)이 바뀌었다.</p>
+
+<h3>5.2 E4 동행자 비교 (출처: 점신 운세 랭킹)</h3>
+<p>점신의 운세 랭킹은 나와 지인의 순위를 비교하는 재미 요소다. SajuTeller 사용자는 여행 중이고 보통 누군가와 함께 온다. 그래서 순위 경쟁을 "함께 갈 날과 스튜디오 정하기"로 바꿨다.</p>
+<ul>
+<li>동행자를 최대 3명까지 추가하면 오늘 점수 순으로 막대를 보여 준다.</li>
+<li>이번 주에서 모두의 평균 점수가 가장 높은 날을 "Best day this week for all of you"로 알려 준다.</li>
+<li>"Find a session for N people"을 누르면 N명이 한 세션에 함께 받을 수 있는 스튜디오만 보이고, 요청 화면은 그 인원으로 시작한다.</li>
+<li>동행자의 생년월일은 서버로 보내지 않고 이 기기에만 저장한다.</li>
+</ul>
+{{fig2}}
+<p>그림 3. 동행자 비교 (After, REA 캡처).</p>
+
+<h3>5.3 E3 요청 화면 재배치 (출처: GetYourGuide 가용성 확인)</h3>
+<p>GetYourGuide는 날짜를 고르기 전에 참가자 수와 가이드 언어를 먼저 묻는다. 가격과 가능 여부가 이 값에 따라 달라지기 때문이다. SajuTeller에서는 통역 언어가 같은 역할을 한다.</p>
+<ul>
+<li>순서를 세션 → 인원 → 통역 언어 → 날짜 → 시간 → 생년 정보로 바꿨다.</li>
+<li>인원 아래에 "₩가격 × 인원 = 총액"을 보여 준다. 미리보기 스튜디오에는 "Sample price"를 붙인다.</li>
+<li>오늘이 아닌 첫 예약 가능일에 "Next open" 표시를 붙인다.</li>
+<li>E4에서 넘어온 인원 수를 이어받는다(최대 8명).</li>
+</ul>
+
+<h3>5.4 E2 Visit details (출처: GetYourGuide 예약 상세)</h3>
+<p>GetYourGuide의 예약 카드는 집결지, 운영사 안내, 연락처, 취소 마감을 한곳에 모은다. SajuTeller의 요청 카드에는 접히는 "Visit details" 패널을 넣었다.</p>
+<ul>
+<li>장소(동네, 가까운 역과 도보 시간), 시간(예상 소요 시간), 인원, 통역 언어, 준비물(생년월일과 아는 경우 태어난 시간)을 보여 준다.</li>
+<li>정확한 주소는 스튜디오가 수락한 뒤에만 보인다.</li>
+<li>수락 후에는 길찾기(Google 지도)와 캘린더 저장(.ics 파일)을 제공한다. 서울 시간(UTC+9)을 UTC로 바꿔 어느 캘린더 앱에서나 같은 시각으로 보인다.</li>
+<li>"Need to make a change?"에서 다른 시간 요청(메시지)과 도움말로 연결한다.</li>
+<li>SajuTeller에는 정해진 취소 마감 정책이 없어서 GetYourGuide처럼 마감 시각을 지어내지 않았다. 검토 중에는 무료로 취소할 수 있고, 수락 후에는 스튜디오의 규정이 적용된다고 사실대로 적었다.</li>
+</ul>
+
+<h3>5.5 Before / After 비교</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>구분</th><th>Before</th><th>After</th></tr>
+<tr><td>UI/UX</td><td>운세는 풀이 문단 중심. 요청 화면은 날짜부터. 요청 카드는 상태만</td><td>운세에 점수 카드와 5일 그래프, 근거 목록. 동행자 비교 카드. 요청 화면은 인원·언어 먼저, 총액 표시. 요청 카드에 Visit details</td></tr>
+<tr><td>기능</td><td>운세 → 스튜디오 링크 1개. 목록 필터 4종. 방문 일정 관리 없음</td><td>동행자 점수 비교와 이번 주 최적일. 인원(guests) 필터. 인원 수 이어받기. .ics 캘린더 저장, 길찾기</td></tr>
+<tr><td>비기능</td><td>단위 테스트 189개. 요구사항 추적 대상 아님</td><td>단위 테스트 229개 모두 통과. REQ-15(AC-15a~f), REQ-16(AC-16a~d)을 테스트와 연결해 추적표 자동 생성. 새 문구 모두 5개 언어 번역. 320px 화면에서 가로 스크롤 없음. 동행자 정보는 기기에만 저장. 같은 입력이면 같은 점수</td></tr>
+</table>
+
+<h3>5.6 검증 상태</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>항목</th><th>단위 테스트</th><th>브라우저 확인</th><th>REA After 캡처</th></tr>
+<tr><td>E1 Daily report</td><td>통과</td><td>영어·한국어, 375px·320px</td><td>있음</td></tr>
+<tr><td>E4 동행자 비교</td><td>통과</td><td>영어·한국어, 375px·320px</td><td>있음</td></tr>
+<tr><td>E3 요청 화면</td><td>통과</td><td>아직 (Supabase 일시 정지)</td><td>아직</td></tr>
+<tr><td>E2 Visit details</td><td>통과</td><td>아직 (Supabase 일시 정지)</td><td>아직</td></tr>
+</table>
+<p>E2와 E3는 스튜디오 데이터가 있어야 화면이 그려진다. 데이터베이스를 복구한 뒤 같은 REA 시나리오로 After 화면을 캡처해 이 표를 갱신한다.</p>
+
+<h2>6. 다음 단계: 천명에서 나온 후보</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>#</th><th>무엇을</th><th>SajuTeller식으로 바꾸는 점</th></tr>
+<tr><td>E8</td><td>구조화된 방문 후기: "무엇 때문에 왔나요?"와 "어땠나요?" 두 질문, 태그별 건수 칩과 필터, 스튜디오 답글</td><td>수락된 방문을 마친 요청에만 후기 작성 권한을 준다. 태그를 5개 언어로 번역해 다른 나라 여행자도 같은 칩으로 읽는다</td></tr>
+<tr><td>E9</td><td>고민 기반 추천: 관심 주제(연애·진로·재물)를 고르면 스튜디오 목록이 다시 정렬된다</td><td>근거 없는 궁합 %를 쓰지 않고 "연애 전문, 일본어 가능, 통역 제공"처럼 맞는 이유를 문장으로 보여 준다</td></tr>
+<tr><td>E10</td><td>세션 노트: 상담 요지를 여행자의 언어로 정리해 준다</td><td>기존 실시간 통역 기능 위에 만들고, 마스터의 동의와 공유 제한 안내를 기본값으로 둔다</td></tr>
+<tr><td>E11</td><td>입점 기준 공개: "Verified"가 무엇을 확인했는지 표시한다</td><td>실제로 확인한 항목만 적고 숫자로 과장하지 않는다</td></tr>
+</table>
+
+<h2>7. 따라 하지 않은 것</h2>
+<ul>
+<li>근거 데이터가 없는 긴급성 배지 (GetYourGuide의 "Likely to sell out")</li>
+<li>광고를 보면 포인트를 주는 보상, 추적 목적의 데이터 수집 (점신)</li>
+<li>계산 근거를 밝히지 않는 궁합 %, 검증할 수 없는 정확도 주장, 가상 화폐와 쿠폰 위주의 판촉 (천명)</li>
+<li>가짜 후기와 실적. 미리보기 스튜디오에는 "Sample" 표시를 유지했다.</li>
+</ul>
+
+<h2>8. Lessons Learned</h2>
+
+<h3>김수겸</h3>
+<ul>
+<li>역공학은 도구보다 범위를 정하는 일이 먼저였다. Creatrip과 포스텔러를 골랐다가 약관에서 리버스 엔지니어링 금지 조항을 발견해 대상을 다시 골랐다. 대상 선정 첫 단계에서 약관과 Apple EULA를 확인했다면 시간을 아낄 수 있었다.</li>
+<li>다른 앱의 기능은 그대로 옮기면 가치가 작다. 점신의 운세 랭킹을 "동행자와 함께 갈 날 정하기"로 바꾸자 예약 인원으로 이어지는 흐름이 생겼다. 우리 사용자가 다음에 할 행동과 연결되는지를 기준으로 고르게 되었다.</li>
+<li>REA의 픽셀 비교는 변화량을 숫자(9.1%)로 남기지만 무엇이 왜 바뀌었는지는 설명하지 못한다. 도구 결과는 화면 설명과 요구사항 번호를 함께 붙여야 보고서에서 의미가 생긴다.</li>
+</ul>
+
+<h3>김시현</h3>
+<ul>
+<li>점신은 점수만 보여 주지만, 사주에 익숙하지 않은 외국인에게는 숫자만으로는 믿음이 생기지 않는다. 점수의 근거를 항목별로 보여 주는 것이 우리 서비스에 맞는 진화였다.</li>
+<li>입력 순서도 설계 대상이다. GetYourGuide가 인원과 언어를 먼저 묻는 이유는 가격과 가능 여부가 그 값에 따라 바뀌기 때문이다. 같은 이유로 요청 화면의 순서를 바꾸자 총액을 미리 보여 줄 수 있게 되었다.</li>
+<li>성공한 앱에도 우리 원칙과 맞지 않는 패턴이 있다. 천명의 궁합 %나 GetYourGuide의 긴급성 배지처럼 근거가 없는 신호는 빼기로 미리 정해 두니 무엇을 가져올지 판단이 빨라졌다.</li>
+</ul>
+
+<h3>원영민</h3>
+<ul>
+<li>점수 계산을 결정론적으로 만들었기 때문에 경계값 테스트가 가능했다. 예를 들어 계미(癸未) 일주인 사람이 2000년 1월 1일(무오 戊午일)에 받는 점수를 토극수 46, 오미 육합 +12, 무계 천간합 +8, 합계 66점으로 손으로 계산하고 테스트의 기대값으로 썼다.</li>
+<li>시간대는 테스트로 미리 잡아야 한다. 캘린더 파일은 서울 시간을 UTC로 바꾸는데, 자정 근처(예: 1월 1일 00:30 KST는 전날 15:30 UTC)에서 날짜가 바뀌는 경우를 테스트로 고정했다.</li>
+<li>단위 테스트만으로는 충분하지 않았다. 외부 데이터베이스가 일시 정지되자 E2와 E3의 화면을 확인할 수 없었다. 외부 서비스 없이도 화면을 띄울 수 있는 로컬 시드 데이터가 필요하다.</li>
+</ul>
+
+<h2>부록. 자료와 증거</h2>
+<ul>
+<li>조사 문서: docs/re-engineering/research-targets.md</li>
+<li>REA 증거: docs/re-engineering/evidence/before, after, compare-fortune.json</li>
+<li>요구사항과 추적표: requirements/requirements.json, docs/traceability.md</li>
+<li>점신 App Store: <a href="https://apps.apple.com/kr/app/id960571015">apps.apple.com/kr/app/id960571015</a></li>
+<li>GetYourGuide App Store: <a href="https://apps.apple.com/us/app/id705079381">apps.apple.com/us/app/id705079381</a></li>
+<li>천명 App Store: <a href="https://apps.apple.com/kr/app/id1523393136">apps.apple.com/kr/app/id1523393136</a></li>
+<li>Mobbin GetYourGuide 흐름: <a href="https://mobbin.com/flows/618baa0b-0fcd-4104-be4d-e6e2f3bb78b0">Experience details</a>, <a href="https://mobbin.com/flows/b6556efc-628d-4a12-9590-ef0eb61d7899">Checking availability</a>, <a href="https://mobbin.com/flows/f20eb062-a662-4ca5-b39a-0fa6b546821c">Booking details</a></li>
+<li>Apple 표준 EULA: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula</a></li>
+</ul>
+</body></html>

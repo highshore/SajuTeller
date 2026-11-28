@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../supabase', () => ({ supabase: {} }));
-import { composeNotes, nextDays } from './request-helpers';
+import { composeNotes, nextDays, partySize } from './request-helpers';
 
 // The request's notes column is limited to 2,000 characters in the database
 // (check (length(notes) <= 2000)), so the client must never send more.
@@ -27,4 +27,10 @@ describe('nextDays', () => {
     expect(nextDays('2026-12-31', 2)).toEqual(['2026-12-31', '2027-01-01']);
     expect(nextDays('2026-11-04', 0)).toEqual([]);
   });
+});
+
+describe('partySize (E3: party carried from Today’s fortune)', () => {
+  // Equivalence partitions + boundaries: missing/invalid → 1, valid 1..8 kept, above 8 capped.
+  it.each([[null, 1], ['', 1], ['abc', 1], ['0', 1], ['-2', 1], ['1', 1], ['2', 2], ['2.9', 2], ['8', 8], ['9', 8]] as const)(
+    '[AC-16d] ?guests=%j gives %i', (value, n) => { expect(partySize(value)).toBe(n); });
 });

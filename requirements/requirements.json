@@ -363,6 +363,95 @@
           "text": "Week-ahead days are real consecutive dates, and the tone changes exactly at scores 3 (plan), 1 (easy), 0 (steady) and −1 (space)."
         }
       ]
+    },
+    {
+      "id": "REQ-15",
+      "behavior": "BH-15",
+      "title": "Daily report and travelling together (re-engineered from 점신)",
+      "design": [
+        "COM-5"
+      ],
+      "criteria": [
+        {
+          "id": "AC-15a",
+          "text": "Today's score follows the published rules (day element against the person's Day element, Day-branch 六合/六冲, 天干合), is the same every time for the same inputs, and stays within 32–100."
+        },
+        {
+          "id": "AC-15b",
+          "text": "The band changes exactly at 80 (bright), 65 (good) and 50 (steady); below 50 is gentle."
+        },
+        {
+          "id": "AC-15c",
+          "text": "The trend shows five consecutive real dates centred on today, across month ends."
+        },
+        {
+          "id": "AC-15d",
+          "text": "Companions are ranked by today's score, highest first; ties keep the order they were added."
+        },
+        {
+          "id": "AC-15e",
+          "text": "The best day this week for a group is the highest average score, then the highest lowest score, then the earliest day."
+        },
+        {
+          "id": "AC-15f",
+          "text": "A group size from Today's fortune shows only studios that can seat that many people in one session."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "behavior": "BH-16",
+      "title": "Visit details and party-first request (re-engineered from GetYourGuide)",
+      "design": [
+        "COM-1"
+      ],
+      "criteria": [
+        {
+          "id": "AC-16a",
+          "text": "A Seoul date and time converts to UTC as KST+9 all year, including across midnight."
+        },
+        {
+          "id": "AC-16b",
+          "text": "An accepted visit downloads as one valid iCalendar event with the session length (at least 15 minutes) and escaped text."
+        },
+        {
+          "id": "AC-16c",
+          "text": "Directions open a map at the studio's coordinates."
+        },
+        {
+          "id": "AC-16d",
+          "text": "The party size carried into a request is a whole number from 1 to 8; missing or invalid values mean 1."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "behavior": "BH-17",
+      "title": "Concern-based studio matching with reasons (re-engineered from 천명)",
+      "design": [
+        "COM-3",
+        "DCOM-2",
+        "DCOM-3",
+        "OP-02"
+      ],
+      "criteria": [
+        {
+          "id": "AC-17a",
+          "text": "In matched mode a studio meeting more of the traveller's answers (topic, language, budget) is listed above one meeting fewer; a reader who speaks the language ranks above an interpreter; ties keep catalogue order."
+        },
+        {
+          "id": "AC-17b",
+          "text": "Topic, language and budget never hide a studio in matched mode; area, search text and party size still do."
+        },
+        {
+          "id": "AC-17c",
+          "text": "Each studio shows one line per answer, saying whether it is met and why; no percentage is shown."
+        },
+        {
+          "id": "AC-17d",
+          "text": "Outside matched mode, filtering is unchanged (AC-03a)."
+        }
+      ]
     }
   ],
   "quality": [

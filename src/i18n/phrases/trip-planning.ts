@@ -1,0 +1,25 @@
+// Trips "Visit details" (E2) and the request page's availability changes (E3). [ko, zh, ja, es]
+const phrases: Record<string, readonly [string, string, string, string]> = {
+  "Visit details": ["방문 정보", "到访信息", "訪問の詳細", "Detalles de la visita"],
+  "Where": ["장소", "地点", "場所", "Dónde"],
+  "When": ["일시", "时间", "日時", "Cuándo"],
+  "Who": ["인원", "人数", "人数", "Quién"],
+  "Bring": ["준비물", "携带", "持ち物", "Qué llevar"],
+  "{station} Station · {n} min walk": ["{station}역 · 도보 {n}분", "{station}站 · 步行{n}分钟", "{station}駅 · 徒歩{n}分", "Estación {station} · {n} min a pie"],
+  "The exact address appears here once the studio accepts.": ["스튜디오가 수락하면 정확한 주소가 여기에 표시됩니다.", "工作室接受后，这里会显示详细地址。", "スタジオが承諾すると、ここに正確な住所が表示されます。", "La dirección exacta aparece aquí cuando el estudio acepta."],
+  "About {n} min": ["약 {n}분", "约{n}分钟", "約{n}分", "Unos {n} min"],
+  "Your birth date, and the time if you know it": ["생년월일, 알고 있다면 태어난 시간도", "出生日期，如果知道的话再加上出生时间", "生年月日と、わかれば生まれた時間", "Tu fecha de nacimiento y, si la sabes, la hora"],
+  "Directions": ["길찾기", "导航", "経路", "Cómo llegar"],
+  "Add to calendar": ["캘린더에 추가", "添加到日历", "カレンダーに追加", "Añadir al calendario"],
+  "Sample studio: the location is illustrative, so nobody is there to meet you.": ["샘플 스튜디오입니다. 위치는 예시라서 그곳에서 만날 사람이 없습니다.", "示例工作室：地点仅为示意，现场不会有人接待您。", "サンプルスタジオです。場所は例なので、現地で待っている人はいません。", "Estudio de muestra: la ubicación es ilustrativa y nadie te espera allí."],
+  "Need to make a change?": ["변경이 필요하신가요?", "需要更改吗？", "変更が必要ですか？", "¿Necesitas cambiar algo?"],
+  "To change or cancel an accepted visit, message the studio before you travel. Their own cancellation terms apply.": ["수락된 방문을 변경하거나 취소하려면 여행 전에 스튜디오에 메시지를 보내세요. 스튜디오의 취소 규정이 적용됩니다.", "如需更改或取消已接受的到访，请在出行前给工作室发消息。适用工作室自己的取消条款。", "承諾済みの訪問を変更・キャンセルするには、出発前にスタジオへメッセージを送ってください。スタジオ独自のキャンセル規定が適用されます。", "Para cambiar o cancelar una visita aceptada, escribe al estudio antes de viajar. Se aplican sus propias condiciones de cancelación."],
+  "You can cancel free while the studio is reviewing. Nothing is booked yet.": ["스튜디오가 검토하는 동안에는 무료로 취소할 수 있어요. 아직 예약된 것은 없습니다.", "工作室审核期间可免费取消。目前尚未预订。", "スタジオが確認している間は無料でキャンセルできます。まだ予約は確定していません。", "Puedes cancelar gratis mientras el estudio lo revisa. Aún no hay nada reservado."],
+  "Ask for another time": ["다른 시간 요청하기", "申请其他时间", "別の時間を相談する", "Pedir otra hora"],
+  "Get help": ["도움 받기", "获取帮助", "ヘルプ", "Obtener ayuda"],
+  "Demo": ["데모", "演示", "デモ", "Demo"],
+  "Saju reading": ["사주 상담", "四柱咨询", "四柱推命の鑑定", "Lectura de Saju"],
+  "Next open": ["가장 빠른 날", "最近可约", "最短", "Próximo libre"],
+  "Studios that can seat {n} in one session": ["한 세션에 {n}명이 함께 받을 수 있는 스튜디오", "可容纳{n}人同场的工作室", "1回のセッションで{n}人まで受けられるスタジオ", "Estudios con sitio para {n} en una sesión"],
+};
+export default phrases;

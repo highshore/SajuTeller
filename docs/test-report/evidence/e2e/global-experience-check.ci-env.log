@@ -1,0 +1,20 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+node:internal/modules/run_main:104
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('heading', { name: '사주 체험', exact: true }) to be visible
+
+    at /Users/ksk/projects/SajuTeller/scripts/global-experience-check.mjs:33:146 {
+  log: [
+    "  - waiting for getByRole('heading', { name: '사주 체험', exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v23.9.0

@@ -1,0 +1,6 @@
+   × chartFor — input validation > [AC-14d] rejects "2026-02-29" 21ms
+   × chartFor — input validation > [AC-14d] rejects "1900-02-29" 1ms
+   × chartFor — input validation > [AC-14d] rejects "2026-02-30" 1ms
+   × chartFor — input validation > [AC-14d] rejects "2026-04-31" 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 57 passed (61)

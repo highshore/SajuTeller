@@ -1,0 +1,80 @@
+{
+ "browser": {
+  "mode": "launch",
+  "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+ },
+ "start_url": {
+  "url": "https://sajuteller.vercel.app/business/two-moons-atelier-seongsu"
+ },
+ "environment": {
+  "viewport": {
+   "width": 390,
+   "height": 844,
+   "device_scale_factor": 2
+  },
+  "locale": "en-US",
+  "timezone": "Asia/Seoul"
+ },
+ "actions": [
+  {
+   "step_id": "studio-detail",
+   "action": "wait_for_timeout",
+   "duration_ms": 4000
+  },
+  {
+   "step_id": "open-request",
+   "action": "click",
+   "timeout_ms": 15000,
+   "locator": {
+    "kind": "css",
+    "selector": "a[href*='/booking']"
+   }
+  },
+  {
+   "step_id": "request-top",
+   "action": "wait_for_timeout",
+   "duration_ms": 3500
+  },
+  {
+   "step_id": "page-down-1",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "body"
+   },
+   "key": "PageDown",
+   "timeout_ms": 5000
+  },
+  {
+   "step_id": "request-mid",
+   "action": "wait_for_timeout",
+   "duration_ms": 800
+  },
+  {
+   "step_id": "page-down-2",
+   "action": "press",
+   "locator": {
+    "kind": "css",
+    "selector": "body"
+   },
+   "key": "PageDown",
+   "timeout_ms": 5000
+  },
+  {
+   "step_id": "request-bottom",
+   "action": "wait_for_timeout",
+   "duration_ms": 800
+  }
+ ],
+ "capture": {
+  "after_each_step": [
+   "screenshot"
+  ],
+  "at_end": [
+   "url"
+  ],
+  "events": [
+   "page-errors"
+  ]
+ }
+}

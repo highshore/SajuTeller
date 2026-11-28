@@ -8,6 +8,8 @@ import { useI18n } from '../i18n/i18n';
 import { Badge } from './discovery/ui';
 import { TypeCover } from './discovery/studio-row';
 import { coverGlyphs, languageLine, studioName } from './discovery/studio-meta';
+import FitNote from './discovery/fit-note';
+import type { Fit } from '../product/fit';
 
 // Figma 137:240 "ST v2 / Studio card", as a contained card: photo on top, details inside, price footer.
 const Card = styled.article`
@@ -47,7 +49,7 @@ const Card = styled.article`
   @media(prefers-reduced-motion:reduce){> a,.photo img,.foot .view svg{transition:none;}}
 `;
 
-export default function ExperienceCard({ studio: s }: { studio: Studio }) {
+export default function ExperienceCard({ studio: s, fit }: { studio: Studio; fit?: Fit }) {
   const { t, language } = useI18n();
   const { saved, toggle } = useSaved();
   const photo = cover(s);
@@ -73,6 +75,7 @@ export default function ExperienceCard({ studio: s }: { studio: Studio }) {
           {s.max_guests > 1 && <span className="fact"><UsersIcon aria-hidden="true"/>{t('up to {n} guests').replace('{n}', String(s.max_guests))}</span>}
         </div>
         {languages && <p className="languages">{languages}</p>}
+        {fit && <FitNote fit={fit}/>}
         <div className="foot">
           <span className="price">{t('From')} {money(s.base_price, language)}{s.is_mock && <small>{s.review_count > 0 ? `${t('Sample price')} · ${t('Sample reviews')}` : t('Sample price')}</small>}</span>
           <span className="view" aria-hidden="true">{t('View')}<ArrowRightIcon/></span>

@@ -38,7 +38,16 @@ try {
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
   // Phone-sized shots for the Cycle 3 deck (viewport only, 2x).
-  const shot = async (name, locator) => { if (locator) await locator.evaluate(el => el.scrollIntoView({ block: 'start' })); await page.evaluate(() => window.scrollBy(0, -72)); await page.waitForTimeout(250); await phone.screenshot({ path: `${out}/${name}.png` }); };
+  const shot = async (name, locator) => {
+    if (locator) await locator.evaluate(el => {
+      el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      let box = el.parentElement;
+      while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+      (box || document.scrollingElement).scrollBy({ top: -72, behavior: 'instant' });
+    });
+    await page.waitForTimeout(400);
+    await phone.screenshot({ path: `${out}/${name}.png` });
+  };
   const noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'document overflow');
 
   // A remembered profile pre-fills the form; the reading appears after the short generation wait.

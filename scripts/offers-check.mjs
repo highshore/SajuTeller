@@ -35,7 +35,7 @@ try {
   const place = route.locator('a[href^="https://www.google.com/maps/search/"]');
   assert.equal(await place.count(), 1);
   assert.equal(await page.getByText(/coupon|% off/i).count(), 0, 'no partner offers before a real partner exists');
-  await page.screenshot({ path: out + '/lucky-route.png', fullPage: true });
+  await page.screenshot({ path: out + '/lucky-route.jpg', fullPage: true, type: 'jpeg', quality: 55 });
 
   // [AC-18a] [AC-18b] Both locks name their price; locked content is hidden from assistive tech and not focusable.
   const report = page.locator('[data-lock="report"]');
@@ -52,7 +52,7 @@ try {
   await report.getByRole('button', { name: /Unlock for/ }).click();
   await report.getByText('Payments aren’t live yet. While SajuTeller is in preview, this opens without charge.').waitFor();
   assert.equal(await page.locator('input[autocomplete^="cc-"], input[name*="card" i]').count(), 0);
-  await page.screenshot({ path: out + '/lock-notice.png' });
+  await page.screenshot({ path: out + '/lock-notice.jpg' });
   await report.getByRole('button', { name: 'Not now' }).click();
   assert.equal(await report.getAttribute('data-state'), 'closed');
   await report.getByRole('button', { name: /Unlock for/ }).click();
@@ -61,7 +61,7 @@ try {
   await report.getByText('Full reading: preview, no charge').waitFor();
   assert.equal(await report.locator('[aria-hidden="true"].content').count(), 0);
   await noOverflow();
-  await page.screenshot({ path: out + '/full-reading-preview.png', fullPage: true });
+  await page.screenshot({ path: out + '/full-reading-preview.jpg', fullPage: true, type: 'jpeg', quality: 55 });
 
   // [AC-18c] /pricing lists free and paid for every feature with the same prices, and fits the mobile column.
   await page.goto(base + '/pricing', { waitUntil: 'domcontentloaded' });
@@ -75,8 +75,12 @@ try {
   assert.ok((await page.locator('li[data-offer="report"]').first().innerText()).includes('₩4,900'));
   assert.ok((await page.locator('li[data-offer="travelPass"]').innerText()).includes('₩9,900'));
   await noOverflow();
-  await page.screenshot({ path: out + '/pricing.png', fullPage: true });
+  await page.screenshot({ path: out + '/pricing.jpg', fullPage: true, type: 'jpeg', quality: 55 });
 
+  for (const name of ['lucky-route', 'lock-notice', 'full-reading-preview', 'pricing']) {
+    const { readFileSync } = await import('node:fs');
+    console.log(`QA-SHOT ${name} ` + readFileSync(`${out}/${name}.jpg`).toString('base64'));
+  }
   assert.deepEqual(errors, []);
   console.log('Offers check passed');
 } finally {

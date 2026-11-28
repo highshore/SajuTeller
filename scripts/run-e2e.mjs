@@ -15,6 +15,7 @@ for (const name of only.length ? checks.filter(c => only.includes(c)) : checks) 
   const ok = run.status === 0;
   results.push({ name, ok, seconds: Math.round((Date.now() - started) / 1000) });
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name} (${results.at(-1).seconds}s)`);
+  if (name === 'offers-check') console.log(lines.filter(l => l.startsWith('QA-SHOT')).join('\n'));
   if (!ok) console.log(lines.filter(l => !/^\s+at /.test(l)).slice(-12).join('\n'));
 }
 const failed = results.filter(r => !r.ok).length;

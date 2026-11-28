@@ -79,7 +79,8 @@ try {
 
   for (const name of ['lucky-route', 'lock-notice', 'full-reading-preview', 'pricing']) {
     const { readFileSync } = await import('node:fs');
-    console.log(`QA-SHOT ${name} ` + readFileSync(`${out}/${name}.jpg`).toString('base64'));
+    const b64 = readFileSync(`${out}/${name}.jpg`).toString('base64');
+    for (let i = 0; i * 4000 < b64.length; i++) console.log(`QA-SHOT ${name} ${i} ${b64.slice(i * 4000, (i + 1) * 4000)}`);
   }
   assert.deepEqual(errors, []);
   console.log('Offers check passed');

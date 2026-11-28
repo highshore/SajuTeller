@@ -10,7 +10,7 @@ const only = process.argv.slice(2);
 const results = [];
 for (const name of only.length ? checks.filter(c => only.includes(c)) : checks) {
   const started = Date.now();
-  const run = spawnSync(process.execPath, [`scripts/${name}.mjs`], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', timeout: 5 * 60_000 });
+  const run = spawnSync(process.execPath, [`scripts/${name}.mjs`], { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', timeout: 5 * 60_000, maxBuffer: 64 * 1024 * 1024 });
   const lines = `${run.stdout}${run.stderr}`.trim().split('\n');
   const ok = run.status === 0;
   results.push({ name, ok, seconds: Math.round((Date.now() - started) / 1000) });

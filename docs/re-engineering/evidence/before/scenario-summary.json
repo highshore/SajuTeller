@@ -1,0 +1,61 @@
+{
+ "ok": true,
+ "meta": {
+  "command": "capture-browser-scenario",
+  "duration": "51553ms"
+ },
+ "steps": [
+  {
+   "step_id": "scenario_start",
+   "status": "completed"
+  },
+  {
+   "step_id": "fortune-form-wait",
+   "status": "completed"
+  },
+  {
+   "step_id": "fill-name",
+   "status": "completed"
+  },
+  {
+   "step_id": "fill-birth",
+   "status": "completed"
+  },
+  {
+   "step_id": "time-unknown",
+   "status": "completed"
+  },
+  {
+   "step_id": "submit",
+   "status": "completed"
+  },
+  {
+   "step_id": "fortune-result",
+   "status": "completed"
+  },
+  {
+   "step_id": "goto-studio",
+   "status": "completed"
+  },
+  {
+   "step_id": "studio-detail",
+   "status": "completed"
+  },
+  {
+   "step_id": "goto-request",
+   "status": "completed"
+  },
+  {
+   "step_id": "request-visit",
+   "status": "completed"
+  },
+  {
+   "step_id": "goto-trips",
+   "status": "completed"
+  },
+  {
+   "step_id": "trips",
+   "status": "completed"
+  }
+ ]
+}

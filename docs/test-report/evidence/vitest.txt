@@ -1,0 +1,122 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+ RUN  v3.2.4 /Users/ksk/projects/SajuTeller
+      Coverage enabled with v8
+
+ ✓ src/services/face-reading.test.ts > face reading client > [AC-09d] shrinks the photo on the device to at most 640 px, keeping its shape 2ms
+ ✓ src/services/face-reading.test.ts > face reading client > [AC-09b] turns server answers into clear outcomes 5ms
+ ✓ src/components/home/galaxy.test.ts > hero galaxy > [AC-10a] builds the same galaxy every time, with sane values 33ms
+ ✓ src/components/home/galaxy.test.ts > hero galaxy > [AC-10b] spins forward when scrolling down, backward when scrolling up, and settles back to a slow idle spin 0ms
+ ✓ src/components/home/galaxy.test.ts > hero galaxy > [AC-10c] gathers on load, unwinds into a spiral, tilts, then dissolves as the hero scrolls away 0ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-06b] [QA-06] issues a short-lived key with the model fixed by the server, never the long-term key 6ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-01b] [AC-06b] [QA-06] refuses signed-out and invalid sessions without asking OpenAI 1ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-06b] [QA-06] refuses requests from other sites 9ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-06b] limits keys per user per hour (429), checked as the caller 1ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-06b] still serves signed-in users if the limit check is unavailable 0ms
+ ✓ api/realtime-session.test.ts > POST /api/realtime-session > [AC-06b] reports missing setup (503) and provider failures (502) without details 0ms
+ ✓ src/components/live/qr.test.ts > QR code for the companion link > [AC-13c] Reed–Solomon matches the published ISO 18004 example (HELLO WORLD, 1-M) 1ms
+ ✓ src/components/live/qr.test.ts > QR code for the companion link > [AC-13c] is generated on the device and matches the verified reference 8ms
+ ✓ src/components/live/qr.test.ts > QR code for the companion link > [AC-13c] fits a full share link and grows the version with length 22ms
+ ✓ src/components/live/companion.test.ts > companion captions > [AC-13a] uses a random 96-bit room id and a 256-bit key that only travels in the #fragment 2ms
+ ✓ src/components/live/companion.test.ts > companion captions > [AC-13b] encrypts captions before broadcast and rejects a wrong key or a tampered message 28ms
+ ✓ api/session-notes.test.ts > POST /api/session-notes > [AC-12b] accepts only signed-in, same-origin requests within the turn and size limits, before calling the AI 17ms
+ ✓ api/session-notes.test.ts > POST /api/session-notes > [AC-12c] returns a title, summary and 3–6 key points, and stores nothing 2ms
+ ✓ api/session-notes.test.ts > POST /api/session-notes > [AC-12c] reports incomplete AI output and provider errors as 502 without leaking details 1ms
+ ✓ api/korean-name.test.ts > POST /api/korean-name > [AC-07a] rejects invalid input before calling the AI 5ms
+ ✓ api/korean-name.test.ts > POST /api/korean-name > [AC-07b] returns exactly the four name fields 4ms
+ ✓ api/korean-name.test.ts > POST /api/korean-name > [AC-07b] rejects incomplete AI output and hides provider errors 2ms
+ ✓ api/korean-name.test.ts > POST /api/korean-name > [AC-07a] reports missing setup as 503 0ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09a] rejects anything that is not a small JPEG/PNG/WebP photo, and other sites 29ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09b] returns a complete reading: summary, three zones, five features, advice 2ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09b] says so when there is no single clear face (422), and rejects incomplete readings (502) 6ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09c] limits the reading to gwansang symbolism and asks for a low-detail image 1ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09d] never logs or returns the photo, even when the provider fails 1ms
+ ✓ api/face-reading.test.ts > POST /api/face-reading > [AC-09a] reports missing setup as 503 1ms
+ ✓ src/i18n/translations.test.ts > UI translations > [AC-02a] every phrase has non-empty ko, zh, ja and es text 3ms
+ ✓ src/i18n/translations.test.ts > UI translations > [AC-02a] keeps placeholders like {name} in every translation 1ms
+ ✓ src/services/openai.test.ts > generateKoreanName > [AC-07c] still gives the user a complete name when the server is unavailable 5ms
+ ✓ src/components/live/notes.test.ts > reading notes > [AC-12a] builds notes from finished turns; "translation only" leaves out the original lines 6ms
+ ✓ src/components/live/notes.test.ts > reading notes > [AC-12a] keeps only the most recent turns that fit the server limit 1ms
+ ✓ src/components/live/face.test.ts > face-to-face view > [AC-11a] shows the reader every turn in Korean and the visitor every turn in their language 2ms
+ ✓ src/components/live/group-turns.test.ts > groupTurns (ALG-02) > [AC-06c] pairs each utterance with its translation in the other language 2ms
+ ✓ src/components/live/group-turns.test.ts > groupTurns (ALG-02) > [AC-06c] shows an utterance whose translation has not arrived yet as incomplete 1ms
+ ✓ src/components/live/glossary.test.ts > glossary and my terms > [AC-11b] cleans custom terms: no line breaks, at most 30 terms of 40 characters, no duplicates 3ms
+ ✓ src/components/live/glossary.test.ts > glossary and my terms > [AC-11b] always adds the user glossary to the interpreter instructions 1ms
+ ✓ src/components/live/glossary.test.ts > glossary and my terms > [AC-11c] remembers output, record settings and terms on this device, with safe defaults 1ms
+ ✓ src/components/live/transcript-store.test.ts > transcript retention > [AC-06e] [QA-03] keeps the text so it survives a refresh or a dropped connection 2ms
+ ✓ src/components/live/transcript-store.test.ts > transcript retention > [AC-06e] never stores audio or "speaking…" placeholders 3ms
+ ✓ src/components/live/transcript-store.test.ts > transcript retention > [AC-06e] keeps only the latest messages and deletes everything on clear 1ms
+ ✓ src/components/live/transcript-store.test.ts > transcript retention > [AC-06e] ignores corrupted or foreign data instead of crashing 0ms
+ ✓ src/components/live/eval-scoring.test.ts > interpretation scoring > [QA-02] counts a glossary term when any accepted rendering appears 1ms
+ ✓ src/components/live/eval-scoring.test.ts > interpretation scoring > [QA-02] checks the translation went the right way 0ms
+ ✓ src/components/live/eval-scoring.test.ts > interpretation scoring > [QA-02] passes human ratings only when the mean is ≥ 4 and no line is ≤ 2 0ms
+ ✓ src/components/readings/elements.test.ts > today's element > [AC-08a] comes from the 60-day calendar cycle and is stable for a date 2ms
+ ✓ src/components/readings/elements.test.ts > today's element > [AC-08b] relates two elements by the generating and controlling cycles 0ms
+ ✓ src/product/data.test.ts > filterStudios > [AC-03a] returns only studios matching every chosen filter 1ms
+ ✓ src/product/data.test.ts > filterStudios > [AC-03a] returns everything with no filters, and nothing for an impossible budget 1ms
+ ✓ src/components/live/language.test.ts > resolveTargetLanguage (ALG-01) > [AC-06a] uses the language the user chose in their profile first 2ms
+ ✓ src/components/live/language.test.ts > resolveTargetLanguage (ALG-01) > [AC-06a] falls back to the country, then the app language, then English 0ms
+ ✓ src/components/live/language.test.ts > resolveTargetLanguage (ALG-01) > [AC-06a] never targets Korean, even for a Korean profile 0ms
+ ✓ src/components/live/session-policy.test.ts > reconnect policy > [AC-06d] [QA-03] retries three times, 1 s, 2 s and 4 s apart, then gives up 2ms
+ ✓ src/components/live/session-policy.test.ts > latency measurement > [AC-06f] [QA-01] measures end of speech to the first translated audio chunk, once per turn 1ms
+ ✓ src/components/live/session-policy.test.ts > latency measurement > [AC-06f] [QA-01] summarises median and 95th percentile and checks them against the target 0ms
+
+ Test Files  20 passed (20)
+      Tests  57 passed (57)
+   Start at  15:09:44
+   Duration  1.30s (transform 959ms, setup 0ms, collect 1.72s, tests 252ms, environment 11ms, prepare 2.56s)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 96.41% ( 2504/2597 )
+Branches     : 87.12% ( 528/606 )
+Functions    : 85.57% ( 89/104 )
+Lines        : 96.41% ( 2504/2597 )
+================================================================================
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.41 |    87.12 |   85.57 |   96.41 |                   
+ api               |   96.49 |    82.73 |     100 |   96.49 |                   
+  face-reading.ts  |   92.85 |    82.14 |     100 |   92.85 | 56-58             
+  korean-name.ts   |     100 |       80 |     100 |     100 | ...13,19,23,27,36 
+  ...me-session.ts |     100 |    90.47 |     100 |     100 | 29-31             
+  session-notes.ts |   95.77 |    81.81 |     100 |   95.77 | 76-78             
+ server            |     100 |    85.71 |     100 |     100 |                   
+  face-reading.ts  |     100 |    90.47 |     100 |     100 | 15,18             
+  openai.ts        |     100 |    71.42 |     100 |     100 | 8-9               
+ ...omponents/home |     100 |      100 |     100 |     100 |                   
+  galaxy.ts        |     100 |      100 |     100 |     100 |                   
+ ...omponents/live |   90.17 |    88.54 |    90.9 |   90.17 |                   
+  companion.ts     |     100 |    92.59 |     100 |     100 | 56,58             
+  eval-scoring.ts  |     100 |    95.23 |     100 |     100 | 23                
+  face.ts          |     100 |    81.81 |     100 |     100 | 13,22             
+  glossary.ts      |     100 |    88.57 |   88.88 |     100 | 56,59,79,82       
+  group-turns.ts   |   65.27 |       65 |     100 |   65.27 | ...6,58-62,84-103 
+  instructions.ts  |   78.04 |       20 |      75 |   78.04 | 21-30,36-53       
+  language.ts      |     100 |      100 |     100 |     100 |                   
+  notes.ts         |   84.12 |       90 |      75 |   84.12 | 62-71             
+  qr.ts            |   94.52 |    96.66 |   94.73 |   94.52 | 51-55,170-176     
+  ...ion-policy.ts |     100 |      100 |   85.71 |     100 |                   
+  ...ript-store.ts |   91.66 |    72.22 |      80 |   91.66 | 36,38-39          
+ ...nents/readings |     100 |      100 |     100 |     100 |                   
+  elements.ts      |     100 |      100 |     100 |     100 |                   
+ src/i18n          |     100 |      100 |     100 |     100 |                   
+  ...anslations.ts |     100 |      100 |     100 |     100 |                   
+ src/i18n/phrases  |     100 |      100 |     100 |     100 |                   
+  ...nt-content.ts |     100 |      100 |     100 |     100 |                   
+  couple.ts        |     100 |      100 |     100 |     100 |                   
+  demo.ts          |     100 |      100 |     100 |     100 |                   
+  discovery.ts     |     100 |      100 |     100 |     100 |                   
+  face.ts          |     100 |      100 |     100 |     100 |                   
+  home.ts          |     100 |      100 |     100 |     100 |                   
+  live.ts          |     100 |      100 |     100 |     100 |                   
+  readings.ts      |     100 |      100 |     100 |     100 |                   
+  ...io-request.ts |     100 |      100 |     100 |     100 |                   
+ src/product       |   71.42 |       80 |   11.11 |   71.42 |                   
+  data.ts          |   71.42 |       80 |   11.11 |   71.42 | 14-18,21          
+ src/services      |   83.95 |    70.58 |      80 |   83.95 |                   
+  face-reading.ts  |   74.35 |    83.33 |   66.66 |   74.35 | 22-31             
+  openai.ts        |   92.85 |       40 |     100 |   92.85 | 29,47,51          
+-------------------|---------|----------|---------|---------|-------------------

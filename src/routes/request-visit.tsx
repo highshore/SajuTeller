@@ -10,11 +10,14 @@ import { money, supportLabel, useAccount, useStudios, type Service } from '../pr
 import { seoulToday } from '../product/plans';
 import { Button, ButtonLink, Empty, Field, Notice, Page, Wrap } from '../product/ui';
 import { Card, PreviewBanner, Screen, SignInSheet, StickyBar } from '../components/studio/studio-ui';
-import { clearDraft, composeNotes, dayParts, languageLabel, nextDays, readDraft, seoulNowTime, shortDate, timeSlots, writeDraft, type Draft } from '../components/studio/request-helpers';
+import { clearDraft, composeNotes, dayParts, languageLabel, nextDays, partySize, readDraft, seoulNowTime, shortDate, timeSlots, writeDraft, type Draft } from '../components/studio/request-helpers';
 
 // Figma: "04 Request — Choose a time" (141:165), "05 Request — Review & send" (141:507),
 // "06 Sign in — only when sending" (142:179). Same insert as before; nothing is charged or booked.
 // Preview studios take demo requests: the database marks them is_demo and a sample studio replies automatically.
+// E3 (from GetYourGuide's availability step): who is coming and the interpretation language come first, with the
+// price per person × people shown under them; the first open day is marked; the party size carries over from
+// Today's fortune → "Find a session for n people" (sessionStorage st.partySize, this tab only).
 const Flow = styled.div`
   .top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:4px -10px 0;}
   .top a,.top button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--st-ink);cursor:pointer;}
@@ -55,6 +58,9 @@ const Flow = styled.div`
   .stepper button svg{width:18px;}
   .stepper output{min-width:20px;text-align:center;font-size:18px;font-weight:700;}
   .fields{display:grid;gap:10px;}
+  .price-line{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding:12px 16px;border-radius:12px;background:var(--st-elevated);font-size:14px;color:var(--st-muted);font-variant-numeric:tabular-nums;}
+  .price-line b{color:var(--st-ink);}
+  .price-line small{display:block;font-size:12px;color:var(--st-faint);}
   .request-note{background:var(--st-accent);border-radius:16px;padding:16px;}
   .request-note strong{display:block;font-size:16px;font-weight:700;color:var(--st-brand);margin-bottom:4px;}
   .request-note p{font-size:14px;line-height:1.5;color:var(--st-muted);}
@@ -88,7 +94,7 @@ const Done=styled.div`
 export default function RequestVisit(){
  const{t,language}=useI18n();const{id}=useParams();const[params,setParams]=useSearchParams();const{studios,loading}=useStudios();const{account,loading:accountLoading}=useAccount();const s=studios.find(s=>s.id===id);
  const[services,setServices]=useState<Service[]>([]);const[serviceId,setServiceId]=useState(params.get('service')||'');const[busy,setBusy]=useState(false);const[error,setError]=useState('');const[done,setDone]=useState(false);const[sheet,setSheet]=useState(false);
- const[date,setDate]=useState('');const[time,setTime]=useState('');const[lang,setLang]=useState('');const[guests,setGuests]=useState(1);const[birthDate,setBirthDate]=useState('');const[birthTime,setBirthTime]=useState('');const[message,setMessage]=useState('');
+ const[date,setDate]=useState('');const[time,setTime]=useState('');const[lang,setLang]=useState('');const[guests,setGuests]=useState(()=>partySize(params.get('guests')));const[birthDate,setBirthDate]=useState('');const[birthTime,setBirthTime]=useState('');const[message,setMessage]=useState('');
  const restored=useRef(false);
  useEffect(()=>{if(!s)return;let alive=true;supabase.from('studio_services').select('id,studio_id,name,description,duration_minutes,price,max_guests,requires_birth_date,birth_time_recommended').eq('studio_id',s.id).eq('active',true).order('sort_order').then(({data,error})=>{if(!alive)return;if(error)setError('Session options could not be loaded. Please try again.');else{setServices(data||[]);setServiceId(v=>data?.some(x=>x.id===v)?v:data?.[0]?.id||'');}});return()=>{alive=false;};},[s]);
  // Bring back a request kept before sign-in (sessionStorage, this tab only).
@@ -102,6 +108,7 @@ export default function RequestVisit(){
  const selectedSupport=s.studio_languages.find(l=>l.language_code===language_)?.support_type;
  const today=seoulToday();const now=seoulNowTime();const days=nextDays(today,14);
  const slotOpen=(d:string,slot:string)=>d>today||slot>now;const dayOpen=(d:string)=>timeSlots.some(slot=>slotOpen(d,slot));
+ const firstOpen=days.find(dayOpen);
  const ready=Boolean(service&&date&&time&&slotOpen(date,time)&&language_);
  const review=ready&&params.get('step')==='review';
  const total=service?service.price*guestCount:0;
@@ -164,18 +171,19 @@ export default function RequestVisit(){
   <p className="studio"><b>{name}</b>{service&&` · ${service.duration_minutes} ${t('min')}`} · {s.neighborhood}</p>
   {s.is_mock&&<PreviewBanner style={{marginTop:14}}><div className="title"><span className="tag">{t('Preview')}</span><strong>{t('Sample studio')}</strong></div><p>{t('Send a demo request to try the whole flow. The sample studio replies automatically and nothing is booked.')}</p></PreviewBanner>}
   {services.length>1&&<div className="block"><div className="label-row"><h2>{t('Session')}</h2></div><div className="chips" role="group" aria-label={t('Session')}>{services.map(v=><button type="button" key={v.id} className="chip session" aria-pressed={v.id===serviceId} onClick={()=>setServiceId(v.id)}>{t(v.name)}<span>{v.duration_minutes} {t('min')} · {money(v.price,language)}</span></button>)}</div></div>}
-  <div className="block" id="when"><div className="label-row"><h2>{t('Date')}</h2><span>{month}</span></div>
-   <div className="dates" role="group" aria-label={t('Date')}>{days.map(d=>{const p=dayParts(d,language);const open=dayOpen(d);return <button type="button" key={d} className="date" aria-pressed={d===date} disabled={!open} onClick={()=>{setDate(d);if(time&&!slotOpen(d,time))setTime('');}} aria-label={shortDate(d,language)}><small>{p.weekday}</small><b>{p.day}</b><em>{d===today?t('Today'):''}</em></button>;})}</div>
-  </div>
-  <div className="block"><div className="label-row"><h2>{t('Time')}</h2><span>{t('Seoul time (KST)')}</span></div>
-   <div className="times" role="group" aria-label={t('Time')}>{timeSlots.map(slot=><button type="button" key={slot} className="time" aria-pressed={slot===time} disabled={Boolean(date)&&!slotOpen(date,slot)} onClick={()=>setTime(slot)}>{slot}</button>)}</div>
-   <p className="hint"><InformationCircleIcon aria-hidden="true"/><span>{t('You’re asking for this time. The studio confirms it when they accept.')}</span></p>
+  <div className="block" id="guests"><div className="label-row"><h2>{t('Guests')}</h2><span>{t('Up to {n} at this studio').replace('{n}',String(maxGuests))}</span></div>
+   <div className="stepper"><div><b>{peopleText(guestCount)}</b><small>{guestText(guestCount)}</small></div><div className="ctl"><button type="button" onClick={()=>setGuests(Math.max(1,guestCount-1))} disabled={guestCount<=1} aria-label={t('Fewer guests')}><MinusIcon/></button><output aria-live="polite">{guestCount}</output><button type="button" onClick={()=>setGuests(Math.min(maxGuests,guestCount+1))} disabled={guestCount>=maxGuests} aria-label={t('More guests')}><PlusIcon/></button></div></div>
+   {service&&<div className="price-line"><span>{money(service.price,language)} × {peopleText(guestCount)}{s.is_mock&&<small>{t('Sample price')}</small>}</span><b>{money(total,language)}</b></div>}
   </div>
   <div className="block" id="language"><div className="label-row"><h2>{t('Interpretation')}</h2>{selectedSupport&&<span>{t(supportLabel(selectedSupport))}</span>}</div>
    <div className="chips" role="group" aria-label={t('Interpretation')}>{s.studio_languages.map(l=><button type="button" key={l.language_code} className="chip" aria-pressed={l.language_code===language_} onClick={()=>setLang(l.language_code)}>{languageLabel(l.language_code)}</button>)}</div>
   </div>
-  <div className="block" id="guests"><div className="label-row"><h2>{t('Guests')}</h2><span>{t('Up to {n} at this studio').replace('{n}',String(maxGuests))}</span></div>
-   <div className="stepper"><div><b>{peopleText(guestCount)}</b><small>{guestText(guestCount)}</small></div><div className="ctl"><button type="button" onClick={()=>setGuests(Math.max(1,guestCount-1))} disabled={guestCount<=1} aria-label={t('Fewer guests')}><MinusIcon/></button><output aria-live="polite">{guestCount}</output><button type="button" onClick={()=>setGuests(Math.min(maxGuests,guestCount+1))} disabled={guestCount>=maxGuests} aria-label={t('More guests')}><PlusIcon/></button></div></div>
+  <div className="block" id="when"><div className="label-row"><h2>{t('Date')}</h2><span>{month}</span></div>
+   <div className="dates" role="group" aria-label={t('Date')}>{days.map(d=>{const p=dayParts(d,language);const open=dayOpen(d);return <button type="button" key={d} className="date" aria-pressed={d===date} disabled={!open} onClick={()=>{setDate(d);if(time&&!slotOpen(d,time))setTime('');}} aria-label={shortDate(d,language)}><small>{p.weekday}</small><b>{p.day}</b><em>{d===today?t('Today'):d===firstOpen&&firstOpen!==today?t('Next open'):''}</em></button>;})}</div>
+  </div>
+  <div className="block"><div className="label-row"><h2>{t('Time')}</h2><span>{t('Seoul time (KST)')}</span></div>
+   <div className="times" role="group" aria-label={t('Time')}>{timeSlots.map(slot=><button type="button" key={slot} className="time" aria-pressed={slot===time} disabled={Boolean(date)&&!slotOpen(date,slot)} onClick={()=>setTime(slot)}>{slot}</button>)}</div>
+   <p className="hint"><InformationCircleIcon aria-hidden="true"/><span>{t('You’re asking for this time. The studio confirms it when they accept.')}</span></p>
   </div>
   <div className="block" id="birth"><div className="label-row"><h2>{t('Birth details')}</h2><span>{t('Optional')}</span></div>
    <div className="fields"><Field>{t('Birth date')}<input type="date" value={birthDate} max={today} onChange={e=>setBirthDate(e.target.value)}/></Field><Field>{t('Birth time')}<input type="time" value={birthTime} onChange={e=>setBirthTime(e.target.value)}/><small>{t('Not sure? Leave it empty.')}</small></Field></div>

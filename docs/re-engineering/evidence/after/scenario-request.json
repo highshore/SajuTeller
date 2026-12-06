@@ -1,0 +1,61 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "environment": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 2
+    },
+    "locale": "en-US",
+    "timezone": "Asia/Seoul"
+  },
+  "capture": {
+    "after_each_step": [
+      "screenshot"
+    ],
+    "at_end": [
+      "url"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  },
+  "start_url": {
+    "url": "http://localhost:5174/business/00000000-0000-4000-8000-000000000003/booking?guests=2"
+  },
+  "actions": [
+    {
+      "step_id": "request-load",
+      "action": "wait_for_timeout",
+      "duration_ms": 3500
+    },
+    {
+      "step_id": "choose-english",
+      "action": "click",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "English"
+      }
+    },
+    {
+      "step_id": "scroll",
+      "action": "press",
+      "timeout_ms": 10000,
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown"
+    },
+    {
+      "step_id": "request-form",
+      "action": "wait_for_timeout",
+      "duration_ms": 1200
+    }
+  ]
+}

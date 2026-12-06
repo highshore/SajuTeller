@@ -1,0 +1,185 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+ RUN  v3.2.4 /Users/ksk/projects/SajuTeller
+      Coverage enabled with v8
+
+ ✓ src/components/live/companion.test.ts (2 tests) 16ms
+ ✓ src/components/live/qr.test.ts (3 tests) 34ms
+ ✓ src/components/live/notes.test.ts (2 tests) 9ms
+ ✓ api/session-notes.test.ts (3 tests) 14ms
+ ✓ api/korean-name.test.ts (4 tests) 21ms
+ ✓ src/services/face-reading.test.ts (2 tests) 7ms
+ ✓ src/components/home/galaxy.test.ts (3 tests) 28ms
+ ✓ api/realtime-session.test.ts (6 tests) 15ms
+ ✓ api/face-reading.test.ts (6 tests) 41ms
+ ✓ src/components/live/face.test.ts (1 test) 4ms
+ ✓ src/components/live/transcript-store.test.ts (4 tests) 6ms
+ ✓ src/components/live/group-turns.test.ts (2 tests) 3ms
+ ✓ src/components/live/session-policy.test.ts (3 tests) 3ms
+ ✓ src/services/openai.test.ts (1 test) 4ms
+ ✓ src/components/live/glossary.test.ts (3 tests) 4ms
+ ✓ src/components/live/language.test.ts (3 tests) 4ms
+ ✓ src/product/data.test.ts (2 tests) 3ms
+ ✓ src/i18n/translations.test.ts (2 tests) 6ms
+ ✓ src/components/readings/elements.test.ts (2 tests) 3ms
+ ✓ src/components/live/eval-scoring.test.ts (3 tests) 3ms
+
+ Test Files  20 passed (20)
+      Tests  57 passed (57)
+   Start at  15:09:53
+   Duration  2.11s (transform 828ms, setup 0ms, collect 1.72s, tests 230ms, environment 3ms, prepare 2.54s)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 12.82% ( 1784/13911 )
+Branches     : 75.42% ( 534/708 )
+Functions    : 46.11% ( 95/206 )
+Lines        : 12.82% ( 1784/13911 )
+================================================================================
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   12.82 |    75.42 |   46.11 |   12.82 |                   
+ api               |   67.07 |    82.14 |      90 |   67.07 |                   
+  business-chat.ts |       0 |        0 |       0 |       0 | 1-78              
+  face-reading.ts  |   92.85 |    82.14 |     100 |   92.85 | 56-58             
+  korean-name.ts   |     100 |       80 |     100 |     100 | ...13,19,23,27,36 
+  ...me-session.ts |     100 |    90.47 |     100 |     100 | 29-31             
+  session-notes.ts |   95.77 |    81.81 |     100 |   95.77 | 76-78             
+ server            |   67.44 |    82.75 |   83.33 |   67.44 |                   
+  demo.ts          |       0 |        0 |       0 |       0 | 1-15              
+  face-reading.ts  |     100 |    90.47 |     100 |     100 | 15,18             
+  openai.ts        |     100 |    71.42 |     100 |     100 | 8-9               
+ src               |       0 |        0 |       0 |       0 |                   
+  App.tsx          |       0 |        0 |       0 |       0 | 1-208             
+  main.tsx         |       0 |        0 |       0 |       0 | 1-16              
+  supabase.ts      |       0 |        0 |       0 |       0 | 1-28              
+  vite-env.d.ts    |       0 |        0 |       0 |       0 | 1                 
+ src/components    |       0 |     3.44 |    3.44 |       0 |                   
+  admin_route.tsx  |       0 |        0 |       0 |       0 | 1-12              
+  ...vice_card.tsx |       0 |        0 |       0 |       0 | 1-78              
+  ...ted-emoji.tsx |       0 |        0 |       0 |       0 | 1-40              
+  auth-consent.tsx |       0 |        0 |       0 |       0 | 1-60              
+  ...low.styles.ts |       0 |        0 |       0 |       0 | 1-49              
+  auth-flow.tsx    |       0 |        0 |       0 |       0 | 1-207             
+  ...omponents.tsx |       0 |        0 |       0 |       0 | 1-70              
+  ..._carousel.tsx |       0 |        0 |       0 |       0 | 1-209             
+  ...ence-card.tsx |       0 |        0 |       0 |       0 | 1-84              
+  footer.tsx       |       0 |        0 |       0 |       0 | 1-11              
+  gnb.tsx          |       0 |        0 |       0 |       0 | 1-26              
+  ...-scroller.tsx |       0 |        0 |       0 |       0 | 1-76              
+  index.ts         |       0 |        0 |       0 |       0 | 1-9               
+  layout.tsx       |       0 |        0 |       0 |       0 | 1-42              
+  ...ng_screen.tsx |       0 |        0 |       0 |       0 | 1-23              
+  ...-selector.tsx |       0 |        0 |       0 |       0 | 1-11              
+  ...avigation.tsx |       0 |        0 |       0 |       0 | 1-10              
+  ...ion_routes.ts |       0 |        0 |       0 |       0 | 1-2               
+  more_card.tsx    |       0 |        0 |       0 |       0 | 1-193             
+  navigation.ts    |       0 |        0 |       0 |       0 | 1-22              
+  not_found.tsx    |       0 |        0 |       0 |       0 | 1-44              
+  ...-provider.tsx |       0 |      100 |     100 |       0 | 2-3               
+  ...ive-image.tsx |       0 |        0 |       0 |       0 | 1-15              
+  ...ted_route.tsx |       0 |        0 |       0 |       0 | 1-10              
+  ...ion_title.tsx |       0 |        0 |       0 |       0 | 1-27              
+  service_card.tsx |       0 |        0 |       0 |       0 | 1-127             
+  skeleton.tsx     |       0 |        0 |       0 |       0 | 1-25              
+  ...d_geometry.ts |       0 |        0 |       0 |       0 | 1-39              
+  ...d_section.tsx |       0 |        0 |       0 |       0 | 1-114             
+ ...ponents/couple |       0 |    14.28 |   14.28 |       0 |                   
+  copy.ts          |       0 |        0 |       0 |       0 | 1-104             
+  details-step.tsx |       0 |        0 |       0 |       0 | 1-100             
+  result.tsx       |       0 |        0 |       0 |       0 | 1-277             
+  reveal.tsx       |       0 |      100 |     100 |       0 | 2-88              
+  start-step.tsx   |       0 |        0 |       0 |       0 | 1-155             
+  store.ts         |       0 |        0 |       0 |       0 | 1-53              
+  styles.ts        |       0 |        0 |       0 |       0 | 1-46              
+ ...ents/discovery |       0 |       20 |      20 |       0 |                   
+  geo.ts           |       0 |        0 |       0 |       0 | 1-87              
+  studio-map.tsx   |       0 |        0 |       0 |       0 | 1-252             
+  studio-meta.ts   |       0 |      100 |     100 |       0 | 3-38              
+  studio-row.tsx   |       0 |        0 |       0 |       0 | 1-51              
+  ui.tsx           |       0 |        0 |       0 |       0 | 1-61              
+ ...omponents/home |   21.41 |    90.62 |      70 |   21.41 |                   
+  ai-features.tsx  |       0 |        0 |       0 |       0 | 1-129             
+  ...xy-canvas.tsx |       0 |        0 |       0 |       0 | 1-167             
+  galaxy.ts        |     100 |      100 |     100 |     100 |                   
+  ...-carousel.tsx |       0 |        0 |       0 |       0 | 1-243             
+ ...omponents/live |   82.75 |     88.3 |   89.55 |   82.75 |                   
+  companion.ts     |     100 |    92.59 |     100 |     100 | 56,58             
+  eval-scoring.ts  |     100 |    95.23 |     100 |     100 | 23                
+  face.ts          |     100 |    81.81 |     100 |     100 | 13,22             
+  glossary.ts      |     100 |    88.57 |   88.88 |     100 | 56,59,79,82       
+  group-turns.ts   |   65.27 |       65 |     100 |   65.27 | ...6,58-62,84-103 
+  instructions.ts  |   78.04 |       20 |      75 |   78.04 | 21-30,36-53       
+  language.ts      |     100 |      100 |     100 |     100 |                   
+  notes.ts         |   84.12 |       90 |      75 |   84.12 | 62-71             
+  qr.ts            |   94.52 |    96.66 |   94.73 |   94.52 | 51-55,170-176     
+  ...ion-policy.ts |     100 |      100 |   85.71 |     100 |                   
+  ...ript-store.ts |   91.66 |    72.22 |      80 |   91.66 | 36,38-39          
+  ...tion-share.ts |       0 |        0 |       0 |       0 | 1-74              
+ ...nents/readings |    31.5 |      100 |     100 |    31.5 |                   
+  elements.ts      |     100 |      100 |     100 |     100 |                   
+  shared.tsx       |       0 |      100 |     100 |       0 | 2-215             
+ ...ponents/studio |       0 |        0 |       0 |       0 |                   
+  ...st-helpers.ts |       0 |        0 |       0 |       0 | 1-56              
+  studio-ui.tsx    |       0 |        0 |       0 |       0 | 1-105             
+ src/hooks         |       0 |        0 |       0 |       0 |                   
+  ...ltimeAgent.ts |       0 |        0 |       0 |       0 | 1-1156            
+  ...serProfile.ts |       0 |        0 |       0 |       0 | 1-49              
+ src/i18n          |   31.69 |    83.33 |       0 |   31.69 |                   
+  i18n.tsx         |       0 |        0 |       0 |       0 | 1-1687            
+  ...anslations.ts |     100 |      100 |     100 |     100 |                   
+ src/product       |    5.61 |    62.96 |    12.5 |    5.61 |                   
+  auth.ts          |       0 |        0 |       0 |       0 | 1-20              
+  data.ts          |   71.42 |       80 |   11.11 |   71.42 | 14-18,21          
+  guides.ts        |       0 |        0 |       0 |       0 | 1-7               
+  notifications.ts |       0 |        0 |       0 |       0 | 1-48              
+  plans.ts         |       0 |      100 |     100 |       0 | 2-7               
+  policies.ts      |       0 |        0 |       0 |       0 | 1-5               
+  saju.ts          |       0 |        0 |       0 |       0 | 1-176             
+  ui.tsx           |       0 |        0 |       0 |       0 | 1-104             
+ src/routes        |       0 |        0 |       0 |       0 |                   
+  account.tsx      |       0 |        0 |       0 |       0 | 1-82              
+  ...broadcast.tsx |       0 |        0 |       0 |       0 | 1-103             
+  ...fications.tsx |       0 |        0 |       0 |       0 | 1-35              
+  ..._callback.tsx |       0 |        0 |       0 |       0 | 1-9               
+  booking.tsx      |       0 |        0 |       0 |       0 | 1-1591            
+  ...ss_detail.tsx |       0 |        0 |       0 |       0 | 1-2853            
+  couple.tsx       |       0 |        0 |       0 |       0 | 1-86              
+  experience.tsx   |       0 |        0 |       0 |       0 | 1-172             
+  experiences.tsx  |       0 |        0 |       0 |       0 | 1-98              
+  face-reading.tsx |       0 |        0 |       0 |       0 | 1-179             
+  faq.tsx          |       0 |        0 |       0 |       0 | 1-47              
+  home.tsx         |       0 |        0 |       0 |       0 | 1-94              
+  host.tsx         |       0 |        0 |       0 |       0 | 1-62              
+  intro.tsx        |       0 |        0 |       0 |       0 | 1-34              
+  learn.tsx        |       0 |        0 |       0 |       0 | 1-67              
+  legal.tsx        |       0 |        0 |       0 |       0 | 1-35              
+  live-watch.tsx   |       0 |        0 |       0 |       0 | 1-105             
+  ...anslation.tsx |       0 |        0 |       0 |       0 | 1-503             
+  locations.tsx    |       0 |        0 |       0 |       0 | 1-1268            
+  match.tsx        |       0 |        0 |       0 |       0 | 1-57              
+  messages.tsx     |       0 |        0 |       0 |       0 | 1-59              
+  ...-creation.tsx |       0 |        0 |       0 |       0 | 1-392             
+  ...fications.tsx |       0 |        0 |       0 |       0 | 1-31              
+  onboarding.tsx   |       0 |        0 |       0 |       0 | 1-90              
+  payment.tsx      |       0 |        0 |       0 |       0 | 1-693             
+  profile.tsx      |       0 |        0 |       0 |       0 | 1-640             
+  reading-map.tsx  |       0 |        0 |       0 |       0 | 1-189             
+  ...est-visit.tsx |       0 |        0 |       0 |       0 | 1-191             
+  saved.tsx        |       0 |        0 |       0 |       0 | 1-28              
+  search.tsx       |       0 |        0 |       0 |       0 | 1-65              
+  sign_in.tsx      |       0 |        0 |       0 |       0 | 1-2               
+  sign_up.tsx      |       0 |        0 |       0 |       0 | 1-2               
+  studio.tsx       |       0 |        0 |       0 |       0 | 1-50              
+  support.tsx      |       0 |        0 |       0 |       0 | 1-43              
+  ...y-fortune.tsx |       0 |        0 |       0 |       0 | 1-399             
+  trips.tsx        |       0 |        0 |       0 |       0 | 1-196             
+ src/services      |      16 |    66.66 |   66.66 |      16 |                   
+  face-reading.ts  |   74.35 |    83.33 |   66.66 |   74.35 | 22-31             
+  fortune.ts       |       0 |        0 |       0 |       0 | 1-405             
+  openai.ts        |   92.85 |       40 |     100 |   92.85 | 29,47,51          
+ src/types         |       0 |        0 |       0 |       0 |                   
+  global.d.ts      |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------

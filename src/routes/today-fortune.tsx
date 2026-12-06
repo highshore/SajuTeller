@@ -10,11 +10,14 @@ import {
   Secondary, Segmented, Starfield, StickyAction, SwitchRow, Upsell,
 } from '../components/readings/shared';
 import { ELEMENT_COLOR, ELEMENT_HANJA, dayStem, relationOf, type ElementName, type Relation } from '../components/readings/elements';
+import { DailyReport, TravelTogether } from '../components/readings/daily-report';
+import ConcernChips from '../components/readings/concern-chips';
+import { chartFor } from '../product/saju';
 
 // Figma 06 — Redesign: "10 Today's fortune — Birth date" (148:231) and "11 Today's fortune — Result" (148:334).
 // The reading text comes from services/fortune (seeded, local templates). The element pairing is calendar math
-// on the birth date and today's date. Hour-by-hour energy and Yesterday/Tomorrow are not produced by the
-// generator, so they are not shown.
+// on the birth date and today's date. Hour-by-hour energy is not produced by the generator, so it is not shown.
+// The Daily report (score + five-day trend) and Travelling together are calendar maths in product/daily.ts.
 
 const STORAGE_KEY = 'st.todayFortune.profile';
 
@@ -236,6 +239,7 @@ export default function TodayFortune() {
     const today = dayStem(now.getFullYear(), now.getMonth() + 1, now.getDate());
     return { you, today, relation: relationOf(you.element, today.element) };
   }, [userInput.birthDate]);
+  const dayPillarOfBirth = useMemo(() => chartFor(userInput.birthDate)?.day ?? null, [userInput.birthDate]);
 
   if (loading) return <LoadingScreen label="Reading today’s energy…"/>;
 
@@ -339,6 +343,8 @@ export default function TodayFortune() {
       </Night>
 
       <Body>
+        {dayPillarOfBirth && <DailyReport you={dayPillarOfBirth}/>}
+
         <Reading>
           <SectionHead>{t('Today’s reading')}</SectionHead>
           <p lang={generatedLang}>{fortune.overall}</p>
@@ -362,6 +368,8 @@ export default function TodayFortune() {
             <div><dt>{t('Food')}</dt><dd>{vocab(FOOD_KEYS, fortune.food)}</dd></div>
           </Details>
         </section>
+
+        {dayPillarOfBirth && <TravelTogether you={dayPillarOfBirth} name={userInput.name}/>}
 
         <Carry>
           <p className="k">{t('Something to carry')}</p>
@@ -389,6 +397,7 @@ export default function TodayFortune() {
         <Kicker>{t('Go deeper in person')}</Kicker>
         <h2>{t('That was one pillar.\nA master reads all four.')}</h2>
         <p>{t('Sit with a saju master in Seoul, with a live interpreter.')}</p>
+        <ConcernChips/>
         <div className="actions">
           <Link className="primary" to="/search">{t('Find a reading in Seoul')}</Link>
           <Link className="secondary" to="/couple">{t('Check couple compatibility — free')}</Link>

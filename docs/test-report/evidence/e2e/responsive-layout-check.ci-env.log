@@ -1,0 +1,6 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+3:14:45 PM [vite] (client) hmr update /src/index.css
+{"result":"PASS","checks":113,"screenshots":"/Users/ksk/projects/SajuTeller/docs/test-report/evidence/e2e/responsive-layout-check"}

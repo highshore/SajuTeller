@@ -1,0 +1,5 @@
+
+> k-saju-ku@0.0.0 trace
+> node scripts/trace.mjs --check
+
+Traceability OK: 38 acceptance criteria, 5 quality goals, all verified.

@@ -1,0 +1,3 @@
+PASS: verified identity, no secret leakage, fail-closed config, preview/inactive/staff guards, server-only membership, deterministic private channels, 15-minute tokens.
+PASS: demo-only bot, idempotent welcome/replies, actual message ownership and channel validation, no live-studio bot replies.
+PASS: simultaneous first-use channel configuration remains safe.

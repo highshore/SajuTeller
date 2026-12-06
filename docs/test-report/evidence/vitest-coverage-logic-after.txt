@@ -1,0 +1,109 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+ RUN  v3.2.4 /Users/ksk/projects/SajuTeller
+      Coverage enabled with v8
+
+ ✓ api/korean-name.test.ts (14 tests) 31ms
+ ✓ src/components/home/galaxy.test.ts (3 tests) 22ms
+ ✓ src/components/live/qr.test.ts (3 tests) 28ms
+ ✓ src/components/live/companion.test.ts (2 tests) 8ms
+ ✓ src/product/data.test.ts (23 tests) 7ms
+ ✓ api/face-reading.test.ts (18 tests) 91ms
+ ✓ api/session-notes.test.ts (3 tests) 15ms
+ ✓ api/realtime-session.test.ts (6 tests) 19ms
+ ✓ src/product/saju.test.ts (61 tests) 417ms
+   ✓ sparkFor — decision table > [AC-14e] every score stays within 1–5 for all 3,600 day-pillar pairs  387ms
+ ✓ src/services/face-reading.test.ts (2 tests) 6ms
+ ✓ src/components/studio/request-helpers.test.ts (7 tests) 4ms
+ ✓ src/components/live/glossary.test.ts (3 tests) 6ms
+ ✓ src/components/couple/store.test.ts (1 test) 6ms
+ ✓ src/components/live/session-policy.test.ts (14 tests) 9ms
+ ✓ src/components/live/transcript-store.test.ts (4 tests) 4ms
+ ✓ src/components/live/language.test.ts (12 tests) 10ms
+ ✓ src/components/live/notes.test.ts (2 tests) 5ms
+ ✓ src/i18n/translations.test.ts (2 tests) 6ms
+ ✓ src/components/readings/elements.test.ts (2 tests) 3ms
+ ✓ src/services/openai.test.ts (1 test) 4ms
+ ✓ src/components/live/eval-scoring.test.ts (3 tests) 4ms
+ ✓ src/components/live/group-turns.test.ts (2 tests) 3ms
+ ✓ src/components/live/face.test.ts (1 test) 5ms
+
+ Test Files  23 passed (23)
+      Tests  189 passed (189)
+   Start at  15:32:47
+   Duration  1.75s (transform 528ms, setup 0ms, collect 1.22s, tests 712ms, environment 3ms, prepare 2.98s)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 49% ( 1952/3983 )
+Branches     : 86.97% ( 641/737 )
+Functions    : 70.76% ( 121/171 )
+Lines        : 49% ( 1952/3983 )
+================================================================================
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      49 |    86.97 |   70.76 |      49 |                   
+ api               |   67.07 |    82.97 |      90 |   67.07 |                   
+  business-chat.ts |       0 |        0 |       0 |       0 | 1-78              
+  face-reading.ts  |   92.85 |    82.14 |     100 |   92.85 | 56-58             
+  korean-name.ts   |     100 |    83.33 |     100 |     100 | 10-11,13,23,27,36 
+  ...me-session.ts |     100 |    90.47 |     100 |     100 | 29-31             
+  session-notes.ts |   95.77 |    81.81 |     100 |   95.77 | 76-78             
+ server            |   67.44 |    82.75 |   83.33 |   67.44 |                   
+  demo.ts          |       0 |        0 |       0 |       0 | 1-15              
+  face-reading.ts  |     100 |    90.47 |     100 |     100 | 15,18             
+  openai.ts        |     100 |    71.42 |     100 |     100 | 8-9               
+ src               |       0 |        0 |       0 |       0 |                   
+  supabase.ts      |       0 |        0 |       0 |       0 | 1-28              
+ src/components    |       0 |        0 |       0 |       0 |                   
+  ...low.styles.ts |       0 |        0 |       0 |       0 | 1-49              
+  index.ts         |       0 |        0 |       0 |       0 | 1-9               
+  ...ion_routes.ts |       0 |        0 |       0 |       0 | 1-2               
+  navigation.ts    |       0 |        0 |       0 |       0 | 1-22              
+  ...d_geometry.ts |       0 |        0 |       0 |       0 | 1-39              
+ ...ponents/couple |    7.85 |    71.42 |   22.22 |    7.85 |                   
+  copy.ts          |       0 |        0 |       0 |       0 | 1-104             
+  store.ts         |   26.19 |      100 |   28.57 |   26.19 | ...40,43-47,50-52 
+  styles.ts        |       0 |        0 |       0 |       0 | 1-46              
+ ...ents/discovery |       0 |       50 |      50 |       0 |                   
+  geo.ts           |       0 |        0 |       0 |       0 | 1-87              
+  studio-meta.ts   |       0 |      100 |     100 |       0 | 3-38              
+ ...omponents/home |     100 |      100 |     100 |     100 |                   
+  galaxy.ts        |     100 |      100 |     100 |     100 |                   
+ ...omponents/live |   82.75 |    88.36 |   89.55 |   82.75 |                   
+  companion.ts     |     100 |    92.59 |     100 |     100 | 56,58             
+  eval-scoring.ts  |     100 |    95.23 |     100 |     100 | 23                
+  face.ts          |     100 |    81.81 |     100 |     100 | 13,22             
+  glossary.ts      |     100 |    88.57 |   88.88 |     100 | 56,59,79,82       
+  group-turns.ts   |   65.27 |       65 |     100 |   65.27 | ...6,58-62,84-103 
+  instructions.ts  |   78.04 |       20 |      75 |   78.04 | 21-30,36-53       
+  language.ts      |     100 |      100 |     100 |     100 |                   
+  notes.ts         |   84.12 |       90 |      75 |   84.12 | 62-71             
+  qr.ts            |   94.52 |    96.66 |   94.73 |   94.52 | 51-55,170-176     
+  ...ion-policy.ts |     100 |      100 |   85.71 |     100 |                   
+  ...ript-store.ts |   91.66 |    72.22 |      80 |   91.66 | 36,38-39          
+  ...tion-share.ts |       0 |        0 |       0 |       0 | 1-74              
+ ...nents/readings |     100 |      100 |     100 |     100 |                   
+  elements.ts      |     100 |      100 |     100 |     100 |                   
+ ...ponents/studio |   53.06 |      100 |      25 |   53.06 |                   
+  ...st-helpers.ts |   53.06 |      100 |      25 |   53.06 | ...42,44-45,47-48 
+ src/hooks         |       0 |        0 |       0 |       0 |                   
+  ...ltimeAgent.ts |       0 |        0 |       0 |       0 | 1-1156            
+  ...serProfile.ts |       0 |        0 |       0 |       0 | 1-49              
+ src/i18n          |     100 |      100 |     100 |     100 |                   
+  ...anslations.ts |     100 |      100 |     100 |     100 |                   
+ src/product       |   59.83 |    93.04 |   65.85 |   59.83 |                   
+  auth.ts          |       0 |        0 |       0 |       0 | 1-20              
+  data.ts          |   71.42 |       80 |   11.11 |   71.42 | 14-18,21          
+  guides.ts        |       0 |        0 |       0 |       0 | 1-7               
+  notifications.ts |       0 |        0 |       0 |       0 | 1-48              
+  plans.ts         |       0 |      100 |     100 |       0 | 2-7               
+  policies.ts      |       0 |        0 |       0 |       0 | 1-5               
+  saju.ts          |   94.24 |      100 |   92.59 |   94.24 | 88-95             
+ src/services      |      16 |    66.66 |   66.66 |      16 |                   
+  face-reading.ts  |   74.35 |    83.33 |   66.66 |   74.35 | 22-31             
+  fortune.ts       |       0 |        0 |       0 |       0 | 1-405             
+  openai.ts        |   92.85 |       40 |     100 |   92.85 | 29,47,51          
+-------------------|---------|----------|---------|---------|-------------------

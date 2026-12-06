@@ -40,6 +40,10 @@ describe('filterStudios', () => {
   it.each(['', 'abc'])('[AC-03a] budget %j is ignored', budget => {
     expect(filterStudios([target], new URLSearchParams({ budget }))).toHaveLength(1);
   });
+  // Boundary value analysis on group size (E4 companions link): a studio seating exactly n is included.
+  it.each([['', true], ['1', true], ['2', true], ['3', false], ['0', true], ['abc', true]] as const)('[AC-15f] guests=%j shows a studio seating 2: %s', (guests, shown) => {
+    expect(filterStudios([studio({ slug: 'pair', max_guests: 2 })], new URLSearchParams({ guests })).length === 1).toBe(shown);
+  });
   it('[AC-03a] returns everything with no filters, and nothing for an impossible budget', () => {
     expect(slugs('')).toHaveLength(4);
     expect(slugs('budget=1000')).toEqual([]);

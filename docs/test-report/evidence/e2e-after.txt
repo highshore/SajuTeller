@@ -1,0 +1,15 @@
+
+> k-saju-ku@0.0.0 qa:e2e
+> node scripts/run-e2e.mjs
+
+PASS responsive-layout-check (43s)
+PASS auth-check (3s)
+PASS onboarding-check (4s)
+PASS notifications-check (5s)
+PASS global-experience-check (23s)
+PASS progressive-rendering-check (7s)
+PASS google-maps-check (9s)
+PASS visual-check (29s)
+PASS business-chat-check (0s)
+
+9/9 end-to-end checks passed

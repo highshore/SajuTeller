@@ -10,6 +10,7 @@ import { TypeCover } from './discovery/studio-row';
 import { coverGlyphs, languageLine, studioName } from './discovery/studio-meta';
 import FitNote from './discovery/fit-note';
 import type { Fit } from '../product/fit';
+import { offersFirstTimer } from '../product/offers';
 
 // Figma 137:240 "ST v2 / Studio card", as a contained card: photo on top, details inside, price footer.
 const Card = styled.article`
@@ -35,6 +36,7 @@ const Card = styled.article`
   .facts{display:flex;flex-wrap:wrap;gap:6px;}
   .fact{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;background:var(--st-elevated);font-size:12px;font-weight:600;color:var(--st-muted);white-space:nowrap;}
   .fact svg{width:13px;}
+  .fact.first{background:var(--st-accent);color:var(--st-action);}
   .languages{font-size:12px;line-height:17px;color:var(--st-faint);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;border-top:1px solid var(--st-line);}
   .foot .price{font-size:15px;font-weight:700;}
@@ -72,6 +74,7 @@ export default function ExperienceCard({ studio: s, fit }: { studio: Studio; fit
         <div className="facts">
           <span className="fact"><MapPinIcon aria-hidden="true"/>{s.neighborhood}</span>
           <span className="fact"><ClockIcon aria-hidden="true"/>{s.min_duration_minutes} {t('min')}</span>
+          {offersFirstTimer(s) && <span className="fact first" data-first-timer>{t('First-timer')}</span>}
           {s.max_guests > 1 && <span className="fact"><UsersIcon aria-hidden="true"/>{t('up to {n} guests').replace('{n}', String(s.max_guests))}</span>}
         </div>
         {languages && <p className="languages">{languages}</p>}

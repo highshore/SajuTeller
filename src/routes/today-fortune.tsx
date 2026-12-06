@@ -12,6 +12,8 @@ import {
 import { ELEMENT_COLOR, ELEMENT_HANJA, dayStem, relationOf, type ElementName, type Relation } from '../components/readings/elements';
 import { DailyReport, TravelTogether } from '../components/readings/daily-report';
 import ConcernChips from '../components/readings/concern-chips';
+import Locked from '../components/readings/locked';
+import { LuckyRoute } from '../components/readings/lucky-route';
 import { chartFor } from '../product/saju';
 
 // Figma 06 — Redesign: "10 Today's fortune — Birth date" (148:231) and "11 Today's fortune — Result" (148:334).
@@ -351,12 +353,6 @@ export default function TodayFortune() {
           {generatedLang && <p className="lang-note">{t('The detailed reading is written in Korean for now.')}</p>}
         </Reading>
 
-        <Rows>
-          <div><dt>{t('Work')}</dt><dd lang={generatedLang}>{fortune.business}</dd></div>
-          <div><dt>{t('Love')}</dt><dd lang={generatedLang}>{fortune.love}</dd></div>
-          <div><dt>{t('Money')}</dt><dd lang={generatedLang}>{fortune.wealth}</dd></div>
-          <div><dt>{t('Health')}</dt><dd lang={generatedLang}>{fortune.health}</dd></div>
-        </Rows>
 
         <section>
           <SectionHead>{t('Today’s details')}</SectionHead>
@@ -369,12 +365,24 @@ export default function TodayFortune() {
           </Details>
         </section>
 
+        <LuckyRoute direction={fortune.luckyDirection} seed={fortune.luckyNumber}/>
+
+        {/* REQ-18: the overall reading, score and details stay free; the four areas and the advice are the paid detail. */}
+        <Locked offer="report" title="Full reading" teaser="Work, love, money and health in full, plus something to carry today.">
+          <Rows>
+            <div><dt>{t('Work')}</dt><dd lang={generatedLang}>{fortune.business}</dd></div>
+            <div><dt>{t('Love')}</dt><dd lang={generatedLang}>{fortune.love}</dd></div>
+            <div><dt>{t('Money')}</dt><dd lang={generatedLang}>{fortune.wealth}</dd></div>
+            <div><dt>{t('Health')}</dt><dd lang={generatedLang}>{fortune.health}</dd></div>
+          </Rows>
+          <Carry>
+            <p className="k">{t('Something to carry')}</p>
+            <p lang={generatedLang}>{fortune.advice}</p>
+          </Carry>
+        </Locked>
+
         {dayPillarOfBirth && <TravelTogether you={dayPillarOfBirth} name={userInput.name}/>}
 
-        <Carry>
-          <p className="k">{t('Something to carry')}</p>
-          <p lang={generatedLang}>{fortune.advice}</p>
-        </Carry>
 
         <ShareCard>
           <div className="thumb" aria-hidden="true">
